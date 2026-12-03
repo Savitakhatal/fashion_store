@@ -1,0 +1,59 @@
+{% extends 'store/base.html' %}
+{% load static %}
+{% block title %}Create Account | SAVIRA{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/auth.css' %}">{% endblock %}
+{% block extra_scripts %}<script src="{% static 'js/auth.js' %}" defer></script>{% endblock %}
+{% block content %}
+<main class="auth-page auth-page-signup">
+    <section class="auth-layout" aria-label="Create your SAVIRA account">
+        {% include 'store/includes/auth_editorial.html' %}
+        <div class="auth-card" aria-labelledby="auth-title">
+            <img class="auth-logo" src="{% static 'images/savira-logo.svg' %}" alt="SAVIRA">
+            <p class="auth-eyebrow">A considered wardrobe begins here</p>
+            <h1 id="auth-title">Create Your Account</h1>
+            <p class="auth-intro">Discover your style with SAVIRA.</p>
+
+            <form class="auth-form" method="post" data-auth-form data-loading-label="Creating account..." data-password-confirm>
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{{ signup_next }}">
+                <div class="auth-field">
+                    <label for="auth-full-name">Full name <span>Optional</span></label>
+                    <input id="auth-full-name" type="text" name="full_name" value="{{ signup_data.full_name|default:'' }}" placeholder="Your full name" autocomplete="name" maxlength="150">
+                </div>
+                <div class="auth-field">
+                    <label for="auth-username">Username</label>
+                    <input id="auth-username" type="text" name="username" value="{{ signup_data.username|default:'' }}" placeholder="Choose a username" autocomplete="username" maxlength="150" required>
+                    {% if signup_errors.username %}<p class="auth-error">{{ signup_errors.username }}</p>{% endif %}
+                </div>
+                <div class="auth-field">
+                    <label for="auth-email">Email address</label>
+                    <input id="auth-email" type="email" name="email" value="{{ signup_data.email|default:'' }}" placeholder="you@example.com" autocomplete="email" required>
+                    {% if signup_errors.email %}<p class="auth-error">{{ signup_errors.email }}</p>{% endif %}
+                </div>
+                <div class="auth-field">
+                    <label for="auth-password">Password</label>
+                    <div class="auth-password-wrap">
+                        <input id="auth-password" type="password" name="password1" placeholder="Create a strong password" autocomplete="new-password" required>
+                        <button class="auth-password-toggle" type="button" data-auth-password-toggle="auth-password" aria-label="Show password" aria-pressed="false"><i class="fa-regular fa-eye" aria-hidden="true"></i></button>
+                    </div>
+                    <p class="auth-help">Use a password that meets the security requirements.</p>
+                    {% if signup_errors.password1 %}<p class="auth-error">{{ signup_errors.password1 }}</p>{% endif %}
+                </div>
+                <div class="auth-field">
+                    <label for="auth-confirm-password">Confirm password</label>
+                    <div class="auth-password-wrap">
+                        <input id="auth-confirm-password" type="password" name="password2" placeholder="Enter your password again" autocomplete="new-password" required>
+                        <button class="auth-password-toggle" type="button" data-auth-password-toggle="auth-confirm-password" aria-label="Show password" aria-pressed="false"><i class="fa-regular fa-eye" aria-hidden="true"></i></button>
+                    </div>
+                    {% if signup_errors.password2 %}<p class="auth-error">{{ signup_errors.password2 }}</p>{% endif %}
+                    <p class="auth-error" data-password-mismatch hidden>Passwords do not match.</p>
+                </div>
+                <button class="auth-submit" type="submit"><span>Create account</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+            </form>
+
+            <p class="auth-switch">Already have an account? <a href="{% url 'login_view' %}?next={{ signup_next|urlencode }}">Sign in.</a></p>
+            <p class="auth-security"><i class="fa-solid fa-lock" aria-hidden="true"></i> Your password is encrypted and never stored as plain text.</p>
+        </div>
+    </section>
+</main>
+{% endblock %}

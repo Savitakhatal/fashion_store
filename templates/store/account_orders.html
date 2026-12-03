@@ -1,0 +1,145 @@
+{% extends 'store/account_base.html' %}
+{% load static %}
+{% block account_title %}My Orders | SAVIRA{% endblock %}
+{% block page_heading %}My orders{% endblock %}
+{% block page_description %}Track deliveries, download invoices, and manage your SAVIRA purchases.{% endblock %}
+{% block account_content %}
+    <div class="account-panel-heading">
+        <div>
+            <h2>Order history</h2>
+            <p>All orders placed from your SAVIRA account.</p>
+        </div>
+        <a class="account-button-secondary" href="{% url 'category' 'all' %}">
+            <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i> Continue Shopping
+        </a>
+    </div>
+
+    <div class="orders-toolbar">
+        <div class="orders-filter-tabs" role="tablist" aria-label="Filter orders by status">
+            <a class="orders-filter-tab{% if status_filter == 'all' %} is-active{% endif %}" href="{% url 'account_orders' %}">All ({{ order_stats.total }})</a>
+            <a class="orders-filter-tab{% if status_filter == 'active' %} is-active{% endif %}" href="{% url 'account_orders' %}?status=active">Active ({{ order_stats.active }})</a>
+            <a class="orders-filter-tab{% if status_filter == 'delivered' %} is-active{% endif %}" href="{% url 'account_orders' %}?status=delivered">Delivered ({{ order_stats.delivered }})</a>
+            <a class="orders-filter-tab{% if status_filter == 'cancelled' %} is-active{% endif %}" href="{% url 'account_orders' %}?status=cancelled">Cancelled ({{ order_stats.cancelled }})</a>
+        </div>
+    </div>
+
+    {% if orders %}
+        <div class="orders-list">
+            {% for order in orders %}
+                <article class="order-card" aria-labelledby="order-title-{{ order.pk }}">
+                    <header class="order-card-header">
+                        <div class="order-card-id-group">
+                            <h3 id="order-title-{{ order.pk }}">Order #{{ order.pk }}</h3>
+                            <span class="order-card-date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> {{ order.ordered_date|date:'M j, Y · g:i A' }}</span>
+                        </div>
+                        <div class="order-card-badges">
+                            <span class="order-status-badge order-status-{{ order.status_slug }}">{{ order.display_status }}</span>
+                            <span class="order-total-pill">₹{{ order.total_price|floatformat:2 }}</span>
+                        </div>
+                    </header>
+
+                    {% if not order.is_cancelled %}
+                        <div class="order-mini-progress" aria-label="Order progress: {{ order.display_status }}">
+                            {% for step in tracking_steps %}
+                                <div class="order-mini-step{% if forloop.counter0 <= order.tracking_step_index %} is-reached{% endif %}{% if forloop.counter0 == order.tracking_step_index %} is-current{% endif %}" title="{{ step }}">
+                                    <span class="order-mini-dot"></span>
+                                    <small>{{ step }}</small>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+
+                    <div class="order-items-stack">
+                        {% for item in order.orderitem_set.all %}
+                            <div class="order-item-row">
+                                <a class="order-item-thumb" href="{% url 'product_detail' item.product.pk %}">
+                                    {% if item.product.image %}
+                                        <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}" loading="lazy">
+                                    {% elif item.product.category == 'women' %}
+                                        <img src="{% static 'images/women.png' %}" alt="{{ item.product.name }}" loading="lazy">
+                                    {% elif item.product.category == 'men' %}
+                                        <img src="{% static 'images/men.png' %}" alt="{{ item.product.name }}" loading="lazy">
+                                    {% else %}
+                                        <img src="{% static 'images/kids.png' %}" alt="{{ item.product.name }}" loading="lazy">
+                                    {% endif %}
+                                </a>
+                                <div class="order-item-meta">
+                                    <p class="order-item-category">{{ item.product.get_category_display }}</p>
+                                    <a class="order-item-name" href="{% url 'product_detail' item.product.pk %}">{{ item.product.name }}</a>
+                                    <div class="order-item-numbers">
+                                        <span>Price: ₹{{ item.price_each|floatformat:2 }}</span>
+                                        <span>Qty: {{ item.quantity }}</span>
+                                    </div>
+                                </div>
+                                <div class="order-item-subtotal">
+                                    <span>Subtotal</span>
+                                    <strong>₹{{ item.line_total|floatformat:2 }}</strong>
+                                </div>
+                            </div>
+                        {% empty %}
+                            <p class="account-muted">Product details unavailable for this order.</p>
+                        {% endfor %}
+                    </div>
+
+                    <div class="order-card-meta-bar">
+                        <div>
+                            <span>Payment Method</span>
+                            <strong>{{ order.payment_method|default:'Recorded' }}</strong>
+                        </div>
+                        <div>
+                            <span>Payment Status</span>
+                            <strong class="order-payment-badge order-payment-{{ order.payment_status_slug }}">{{ order.payment_status }}</strong>
+                        </div>
+                        <div>
+                            <span>Total Amount</span>
+                            <strong>₹{{ order.total_price|floatformat:2 }}</strong>
+                        </div>
+                        {% if order.tracking_number %}
+                            <div>
+                                <span>Tracking ID</span>
+                                <strong>{{ order.tracking_number }}</strong>
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <footer class="order-card-actions">
+                        <a class="account-button" href="{% url 'account_order_detail' order.pk %}">
+                            <i class="fa-regular fa-eye" aria-hidden="true"></i> View Order Details
+                        </a>
+                        <a class="account-button-secondary" href="{% url 'account_order_track' order.pk %}">
+                            <i class="fa-solid fa-route" aria-hidden="true"></i> Track Order
+                        </a>
+                        <a class="account-button-secondary" href="{% url 'download_order_invoice' order.pk %}">
+                            <i class="fa-regular fa-file-pdf" aria-hidden="true"></i> Download Invoice
+                        </a>
+                        {% if order.can_cancel %}
+                            <form class="order-cancel-form" method="post" action="{% url 'cancel_order' order.pk %}" data-cancel-order-form>
+                                {% csrf_token %}
+                                <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                                <button class="account-button-danger-outline" type="submit">
+                                    <i class="fa-solid fa-xmark" aria-hidden="true"></i> Cancel Order
+                                </button>
+                            </form>
+                        {% endif %}
+                    </footer>
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="account-empty">
+            <i class="fa-solid fa-box-open" aria-hidden="true"></i>
+            {% if status_filter != 'all' %}
+                No {{ status_filter }} orders found.
+                <div class="account-actions" style="justify-content:center">
+                    <a class="account-button-secondary" href="{% url 'account_orders' %}">Show all orders</a>
+                    <a class="account-button" href="{% url 'category' 'all' %}">Continue Shopping</a>
+                </div>
+            {% else %}
+                You have no orders yet.
+                <div class="account-actions" style="justify-content:center">
+                    <a class="account-button" href="{% url 'category' 'all' %}">Continue Shopping</a>
+                </div>
+            {% endif %}
+        </div>
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,81 @@
+{% extends 'store/base.html' %}
+{% load static %}
+{% block title %}Shopping Bag | SAVIRA{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/storefront.css' %}">{% endblock %}
+{% block content %}
+<main class="storefront-page">
+    <div class="storefront-container cart-page">
+        <nav class="storefront-breadcrumb" aria-label="Breadcrumb">
+            <a href="{% url 'home' %}">Home</a><i class="fa-solid fa-chevron-right" aria-hidden="true"></i><span aria-current="page">Shopping bag</span>
+        </nav>
+        <header class="storefront-hero">
+            <p class="storefront-eyebrow">Your SAVIRA edit</p>
+            <h1 class="storefront-heading">Your shopping bag</h1>
+            <p class="storefront-intro">Review your selected pieces before you continue.</p>
+        </header>
+
+        {% if cart_items %}
+            <div class="cart-layout cart-layout-spaced">
+                <section class="cart-panel" aria-labelledby="cart-items-heading">
+                    <div class="cart-panel-heading">
+                        <h2 id="cart-items-heading">In your bag</h2>
+                        <span>{{ cart_count }} item{{ cart_count|pluralize }}</span>
+                    </div>
+                    {% for item in cart_items %}
+                        <article class="cart-line">
+                            <a class="cart-line-image" href="{% url 'product_detail' item.product.id %}">
+                                {% if item.product.image %}
+                                    <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}" loading="lazy">
+                                {% elif item.product.category == 'women' %}
+                                    <img src="{% static 'images/women.png' %}" alt="{{ item.product.name }}" loading="lazy">
+                                {% elif item.product.category == 'men' %}
+                                    <img src="{% static 'images/men.png' %}" alt="{{ item.product.name }}" loading="lazy">
+                                {% else %}
+                                    <img src="{% static 'images/kids.png' %}" alt="{{ item.product.name }}" loading="lazy">
+                                {% endif %}
+                            </a>
+                            <div class="cart-line-info">
+                                <p class="cart-line-category">{{ item.product.get_category_display }}</p>
+                                <h3><a href="{% url 'product_detail' item.product.id %}">{{ item.product.name }}</a></h3>
+                                <p class="cart-line-price">₹{{ item.product.price|floatformat:2 }} each</p>
+                                <p class="cart-line-subtotal">Item total · ₹{{ item.subtotal|floatformat:2 }}</p>
+                            </div>
+                            <div class="cart-line-actions">
+                                <form class="cart-quantity-form" method="post" action="{% url 'update_cart_quantity' item.id %}">
+                                    {% csrf_token %}
+                                    <label for="cart-quantity-{{ item.id }}">Quantity</label>
+                                    <input id="cart-quantity-{{ item.id }}" type="number" name="quantity" value="{{ item.quantity }}" min="1" max="99" inputmode="numeric" required>
+                                    <button type="submit">Update</button>
+                                </form>
+                                <form method="post" action="{% url 'remove_from_cart' item.id %}">
+                                    {% csrf_token %}
+                                    <button class="cart-remove-button" type="submit"><i class="fa-regular fa-trash-can" aria-hidden="true"></i> Remove</button>
+                                </form>
+                            </div>
+                        </article>
+                    {% endfor %}
+                </section>
+
+                <aside class="cart-summary" aria-labelledby="cart-summary-heading">
+                    <h2 id="cart-summary-heading">Order summary</h2>
+                    <div class="summary-line"><span>Subtotal</span><strong>₹{{ total|floatformat:2 }}</strong></div>
+                    <div class="summary-line"><span>Delivery</span><strong>Complimentary</strong></div>
+                    <div class="summary-line"><span>Taxes</span><strong>Included where applicable</strong></div>
+                    <div class="summary-total"><span>Total</span><strong>₹{{ total|floatformat:2 }}</strong></div>
+                    <p class="summary-note"><i class="fa-solid fa-truck-fast" aria-hidden="true"></i> Delivery address and payment choice are confirmed at checkout.</p>
+                    <a class="storefront-button" href="{% url 'checkout' %}">Continue to checkout <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                    <a class="storefront-button storefront-button-secondary" href="{% url 'category' 'all' %}">Continue exploring</a>
+                    <p class="cart-secure-note"><i class="fa-solid fa-lock" aria-hidden="true"></i> Your bag is saved to your account.</p>
+                </aside>
+            </div>
+        {% else %}
+            <section class="storefront-empty storefront-empty-spaced">
+                <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+                <h2>Your bag is taking a moment</h2>
+                <p>There are no pieces in your shopping bag yet. Explore the collection and find something you love.</p>
+                <a class="storefront-button" href="{% url 'category' 'all' %}">Explore the collection <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </section>
+        {% endif %}
+    </div>
+</main>
+{% endblock %}

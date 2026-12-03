@@ -1,0 +1,26 @@
+{% extends 'store/account_base.html' %}
+{% block account_title %}My Profile | SAVIRA{% endblock %}
+{% block page_heading %}My profile{% endblock %}
+{% block page_description %}A clear view of your SAVIRA account details.{% endblock %}
+{% block account_content %}
+    <div class="account-panel-heading">
+        <div><h2>Personal information</h2><p>Your account details are private and secure.</p></div>
+        <a class="account-button" href="{% url 'edit_profile' %}"><i class="fa-regular fa-pen-to-square"></i> Edit profile</a>
+    </div>
+    <div class="account-metrics">
+        <div class="account-metric"><span>Orders</span><strong>{{ order_count }}</strong></div>
+        <div class="account-metric"><span>Addresses</span><strong>{{ address_count }}</strong></div>
+        <div class="account-metric"><span>Member since</span><strong>{{ request.user.date_joined|date:'Y' }}</strong></div>
+    </div>
+    <div class="account-details">
+        <div class="account-detail"><span>Full name</span><strong>{{ request.user.get_full_name|default:'Not added' }}</strong></div>
+        <div class="account-detail"><span>Username</span><strong>{{ request.user.username }}</strong></div>
+        <div class="account-detail"><span>Email address</span><strong>{{ request.user.email|default:'Not added' }}</strong></div>
+        <div class="account-detail"><span>Phone number</span><strong>{{ profile.phone|default:'Not added' }}</strong></div>
+        <div class="account-detail"><span>Date joined</span><strong>{{ request.user.date_joined|date:'F j, Y' }}</strong></div>
+        <div class="account-detail"><span>Account status</span><strong>{% if request.user.is_active %}Active{% else %}Inactive{% endif %}</strong></div>
+    </div>
+    <h3 class="account-section-label">Account security</h3>
+    <p class="account-muted">Keep your account details current and use a strong, unique password.</p>
+    <div class="account-actions"><a class="account-button-secondary" href="{% url 'change_password' %}"><i class="fa-solid fa-lock"></i> Change password</a><a class="account-button-secondary" href="{% url 'account_orders' %}"><i class="fa-solid fa-box-open"></i> View orders</a></div>
+{% endblock %}

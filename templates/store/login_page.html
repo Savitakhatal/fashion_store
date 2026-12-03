@@ -1,0 +1,46 @@
+{% extends 'store/base.html' %}
+{% load static %}
+{% block title %}Sign In | SAVIRA{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/auth.css' %}">{% endblock %}
+{% block extra_scripts %}<script src="{% static 'js/auth.js' %}" defer></script>{% endblock %}
+{% block content %}
+<main class="auth-page">
+    <section class="auth-layout auth-layout-login" aria-label="SAVIRA member access">
+        <div class="auth-editorial auth-editorial-login">
+            <img src="{% static 'images/womenwesterndress.jpg' %}" alt="Fashion model wearing an elegant dark contemporary dress" fetchpriority="high">
+            <div class="auth-editorial-copy">
+                <h2>SAVIRA</h2>
+                <p class="auth-editorial-subtitle">Discover Your Style. Define Your Elegance.</p>
+                <p class="auth-editorial-description">Explore timeless fashion and find the perfect look for every moment.</p>
+            </div>
+        </div>
+        <div class="auth-card" aria-labelledby="auth-title">
+            <img class="auth-logo" src="{% static 'images/savira-logo.svg' %}" alt="SAVIRA">
+            <p class="auth-eyebrow">Member access</p>
+            <h1 id="auth-title">Welcome Back</h1>
+            <p class="auth-intro">Sign in to continue your style journey.</p>
+
+            <form class="auth-form" method="post" data-auth-form data-loading-label="Signing in...">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{{ login_next }}">
+                {% if login_error %}<p class="auth-error" role="alert">{{ login_error }}</p>{% endif %}
+                <div class="auth-field">
+                    <label for="auth-username">Username</label>
+                    <input id="auth-username" type="text" name="username" value="{{ login_username|default:'' }}" placeholder="Your username" autocomplete="username" required autofocus>
+                </div>
+                <div class="auth-field">
+                    <label for="auth-password">Password</label>
+                    <div class="auth-password-wrap">
+                        <input id="auth-password" type="password" name="password" placeholder="Your password" autocomplete="current-password" required>
+                        <button class="auth-password-toggle" type="button" data-auth-password-toggle="auth-password" aria-label="Show password" aria-pressed="false"><i class="fa-regular fa-eye" aria-hidden="true"></i></button>
+                    </div>
+                </div>
+                <button class="auth-submit" type="submit"><span>Sign in</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+            </form>
+
+            <p class="auth-switch">Don't have an account? <a href="{% url 'signup_view' %}?next={{ request.GET.next|urlencode }}">Create one.</a></p>
+            <p class="auth-security"><i class="fa-solid fa-lock" aria-hidden="true"></i> Your account is protected with secure sign-in.</p>
+        </div>
+    </section>
+</main>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends 'store/account_base.html' %}
+{% block account_title %}Delete Account | SAVIRA{% endblock %}
+{% block page_heading %}Delete account{% endblock %}
+{% block page_description %}Review the consequences before continuing.{% endblock %}
+{% block account_content %}
+    <div class="account-panel-heading"><div><h2>Deactivate your account</h2><p>This action requires your password and explicit confirmation.</p></div></div>
+    <div class="account-warning"><strong>This action cannot be undone.</strong><br>Your sign-in will be disabled and your profile details anonymized. Saved addresses will be removed. Historical order records will be retained.</div>
+    <form class="account-form" method="post">
+        {% csrf_token %}
+        <div class="account-field">
+            <label for="delete-password">Current password</label>
+            <input id="delete-password" type="password" name="password" autocomplete="current-password" required>
+            <button class="account-button-secondary" type="button" data-password-toggle="delete-password" aria-pressed="false" style="margin-top:8px"><i class="fa-regular fa-eye"></i> Show</button>
+        </div>
+        <label class="account-confirm"><input type="checkbox" name="confirm_deletion" required><span>I understand that my account will be deactivated and cannot be restored by signing in.</span></label>
+        <div class="account-actions"><button class="account-button-danger" type="submit"><i class="fa-regular fa-trash-can"></i> Deactivate account</button><a class="account-button-secondary" href="{% url 'account_profile' %}">Cancel</a></div>
+    </form>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends 'store/base.html' %}
+{% load static %}
+{% block title %}{% block account_title %}My Account | SAVIRA{% endblock %}{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/account.css' %}">{% endblock %}
+{% block extra_scripts %}<script src="{% static 'js/account.js' %}" defer></script>{% endblock %}
+{% block content %}
+    <main class="account-page">
+        <div class="account-intro">
+            <p class="account-eyebrow">SAVIRA / My account</p>
+            <h1>{% block page_heading %}Your account{% endblock %}</h1>
+            <p>{% block page_description %}Your personal details and shopping, all in one place.{% endblock %}</p>
+        </div>
+
+        <div class="account-layout">
+            <aside class="account-sidebar" aria-label="Account navigation">
+                <div class="account-identity">
+                    <div class="account-avatar">
+                        {% if profile.photo %}<img src="{{ profile.photo.url }}" alt="Profile photo" onerror="this.hidden=true;this.nextElementSibling.hidden=false">{% endif %}
+                        <i class="fa-regular fa-user" aria-hidden="true" {% if profile.photo %}hidden{% endif %}></i>
+                    </div>
+                    <div><strong>{{ request.user.get_full_name|default:request.user.username }}</strong><span>@{{ request.user.username }}</span></div>
+                </div>
+                <nav class="account-nav">
+                    <a class="{% if active_section == 'profile' %}is-active{% endif %}" href="{% url 'account_profile' %}"><i class="fa-regular fa-user"></i> My Profile</a>
+                    <a class="{% if active_section == 'edit' %}is-active{% endif %}" href="{% url 'edit_profile' %}"><i class="fa-regular fa-pen-to-square"></i> Edit Profile</a>
+                    <a class="{% if active_section == 'orders' %}is-active{% endif %}" href="{% url 'account_orders' %}"><i class="fa-solid fa-box-open"></i> My Orders</a>
+                    <a class="{% if active_section == 'addresses' %}is-active{% endif %}" href="{% url 'account_addresses' %}"><i class="fa-solid fa-location-dot"></i> My Addresses</a>
+                    <a class="{% if active_section == 'password' %}is-active{% endif %}" href="{% url 'change_password' %}"><i class="fa-solid fa-lock"></i> Change Password</a>
+                    <a href="{% url 'cart_view' %}"><i class="fa-solid fa-bag-shopping"></i> My Cart</a>
+                    <form class="logout-form" method="post" action="{% url 'logout_view' %}">{% csrf_token %}<button type="submit"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</button></form>
+                    <a class="account-delete-link {% if active_section == 'delete' %}is-active{% endif %}" href="{% url 'delete_account' %}"><i class="fa-regular fa-trash-can"></i> Delete Account</a>
+                </nav>
+            </aside>
+            <section class="account-panel">{% block account_content %}{% endblock %}</section>
+        </div>
+    </main>
+{% endblock %}

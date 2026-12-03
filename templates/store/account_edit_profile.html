@@ -1,0 +1,35 @@
+{% extends 'store/account_base.html' %}
+{% block account_title %}Edit Profile | SAVIRA{% endblock %}
+{% block page_heading %}Edit profile{% endblock %}
+{% block page_description %}Update the details associated with your account.{% endblock %}
+{% block account_content %}
+    <div class="account-panel-heading"><div><h2>Profile details</h2><p>Fields marked below are saved to your account.</p></div></div>
+    <form class="account-form" method="post" enctype="multipart/form-data" novalidate>
+        {% csrf_token %}
+        <div class="account-form-grid">
+            {% for field in user_form %}
+                <div class="account-field {% if field.name == 'email' %}full{% endif %}">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% for error in field.errors %}<p class="account-error">{{ error }}</p>{% endfor %}
+                </div>
+            {% endfor %}
+            <div class="account-field">
+                <label for="{{ profile_form.phone.id_for_label }}">Phone number</label>
+                {{ profile_form.phone }}
+                {% for error in profile_form.phone.errors %}<p class="account-error">{{ error }}</p>{% endfor %}
+            </div>
+            <div class="account-field full">
+                <label for="{{ profile_form.photo.id_for_label }}">Profile photo</label>
+                <div class="account-photo-control">
+                    <div class="account-photo-preview">
+                        {% if profile.photo %}<img data-photo-preview src="{{ profile.photo.url }}" alt="Current profile photo" onerror="this.hidden=true;this.nextElementSibling.hidden=false">{% else %}<img data-photo-preview alt="Profile photo preview" hidden>{% endif %}
+                        <i class="fa-regular fa-user" aria-hidden="true" {% if profile.photo %}hidden{% endif %}></i>
+                    </div>
+                    <div>{{ profile_form.photo }}<p class="account-help">JPG, PNG, GIF or WebP. Maximum size: 5 MB.</p><p class="account-error" data-photo-error aria-live="polite"></p>{% for error in profile_form.photo.errors %}<p class="account-error">{{ error }}</p>{% endfor %}</div>
+                </div>
+            </div>
+        </div>
+        <div class="account-actions"><button class="account-button" type="submit"><i class="fa-regular fa-floppy-disk"></i> Save changes</button><a class="account-button-secondary" href="{% url 'account_profile' %}">Cancel</a></div>
+    </form>
+{% endblock %}

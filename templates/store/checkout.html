@@ -1,0 +1,178 @@
+{% extends 'store/base.html' %}
+{% load static %}
+{% block title %}Checkout | SAVIRA{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/storefront.css' %}">{% endblock %}
+{% block content %}
+<main class="storefront-page">
+    <div class="storefront-container checkout-page">
+        <nav class="storefront-breadcrumb" aria-label="Breadcrumb">
+            <a href="{% url 'home' %}">Home</a><i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+            <a href="{% url 'cart_view' %}">Shopping bag</a><i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+            <span aria-current="page">Checkout</span>
+        </nav>
+        <header class="storefront-hero checkout-hero">
+            <p class="storefront-eyebrow">Almost yours</p>
+            <h1 class="storefront-heading">Complete your order</h1>
+            <p class="storefront-intro">Add your delivery details and review your order before placing it.</p>
+        </header>
+
+        <div class="checkout-layout">
+            <section class="checkout-panel" aria-labelledby="delivery-heading">
+                <div class="checkout-panel-heading">
+                    <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                    <div><h2 id="delivery-heading">Delivery details</h2><p>Fields marked with * are required.</p></div>
+                </div>
+                <form method="post" id="checkout-form">
+                    {% csrf_token %}
+                    <div class="checkout-form-grid">
+                        <div class="checkout-field checkout-field-full">
+                            <label for="checkout-name">Full name *</label>
+                            <input id="checkout-name" type="text" name="name" value="{% if address_form %}{{ address_form.full_name.value|default:'' }}{% elif default_address %}{{ default_address.full_name }}{% elif request.user.get_full_name %}{{ request.user.get_full_name }}{% endif %}" autocomplete="name" maxlength="100" required>
+                            {% if address_form.full_name.errors %}<p class="checkout-field-error">{{ address_form.full_name.errors.0 }}</p>{% endif %}
+                        </div>
+                        <div class="checkout-field">
+                            <label for="checkout-phone">Phone number *</label>
+                            <input id="checkout-phone" type="tel" name="phone" value="{% if address_form %}{{ address_form.phone.value|default:'' }}{% else %}{{ default_address.phone|default:'' }}{% endif %}" autocomplete="tel" maxlength="15" required>
+                            {% if address_form.phone.errors %}<p class="checkout-field-error">{{ address_form.phone.errors.0 }}</p>{% endif %}
+                        </div>
+                        <div class="checkout-field">
+                            <label for="checkout-pincode">Postal code *</label>
+                            <input id="checkout-pincode" type="text" name="pincode" value="{% if address_form %}{{ address_form.zip_code.value|default:'' }}{% else %}{{ default_address.zip_code|default:'' }}{% endif %}" autocomplete="postal-code" maxlength="20" required>
+                            {% if address_form.zip_code.errors %}<p class="checkout-field-error">{{ address_form.zip_code.errors.0 }}</p>{% endif %}
+                        </div>
+                        <div class="checkout-field checkout-field-full">
+                            <label for="checkout-address">Street address *</label>
+                            <textarea id="checkout-address" name="address" autocomplete="address-line1" maxlength="200" required>{% if address_form %}{{ address_form.address_line1.value|default:'' }}{% elif default_address %}{{ default_address.address_line1 }}{% endif %}</textarea>
+                            {% if address_form.address_line1.errors %}<p class="checkout-field-error">{{ address_form.address_line1.errors.0 }}</p>{% endif %}
+                        </div>
+                        <div class="checkout-field checkout-field-full">
+                            <label for="checkout-address-line2">Apartment, suite, etc. <span>(optional)</span></label>
+                            <input id="checkout-address-line2" type="text" name="address_line2" value="{% if address_form %}{{ address_form.address_line2.value|default:'' }}{% else %}{{ default_address.address_line2|default:'' }}{% endif %}" autocomplete="address-line2" maxlength="200">
+                        </div>
+                        <div class="checkout-field">
+                            <label for="checkout-city">City *</label>
+                            <input id="checkout-city" type="text" name="city" value="{% if address_form %}{{ address_form.city.value|default:'' }}{% else %}{{ default_address.city|default:'' }}{% endif %}" autocomplete="address-level2" maxlength="50" required>
+                            {% if address_form.city.errors %}<p class="checkout-field-error">{{ address_form.city.errors.0 }}</p>{% endif %}
+                        </div>
+                        <div class="checkout-field">
+                            <label for="checkout-state">State *</label>
+                            <input id="checkout-state" type="text" name="state" value="{% if address_form %}{{ address_form.state.value|default:'' }}{% else %}{{ default_address.state|default:'' }}{% endif %}" autocomplete="address-level1" maxlength="50" required>
+                            {% if address_form.state.errors %}<p class="checkout-field-error">{{ address_form.state.errors.0 }}</p>{% endif %}
+                        </div>
+                    </div>
+
+                    <hr class="checkout-divider">
+                    <label class="checkout-billing-toggle">
+                        <input type="checkbox" name="separate_billing" id="separate-billing-toggle"{% if separate_billing %} checked{% endif %}>
+                        <span>Use a different billing address</span>
+                    </label>
+                    <div class="checkout-billing-fields" id="checkout-billing-fields"{% if not separate_billing %} hidden{% endif %}>
+                        <div class="checkout-panel-heading" style="margin-top:18px;">
+                            <i class="fa-regular fa-address-card" aria-hidden="true"></i>
+                            <div><h2>Billing address</h2><p>Enter the billing details for your invoice.</p></div>
+                        </div>
+                        <div class="checkout-form-grid">
+                            <div class="checkout-field checkout-field-full">
+                                <label for="billing-name">Billing full name *</label>
+                                <input id="billing-name" type="text" name="billing_name" value="{% if billing_form %}{{ billing_form.full_name.value|default:'' }}{% endif %}" maxlength="100">
+                                {% if billing_form.full_name.errors %}<p class="checkout-field-error">{{ billing_form.full_name.errors.0 }}</p>{% endif %}
+                            </div>
+                            <div class="checkout-field">
+                                <label for="billing-phone">Billing phone *</label>
+                                <input id="billing-phone" type="tel" name="billing_phone" value="{% if billing_form %}{{ billing_form.phone.value|default:'' }}{% endif %}" maxlength="15">
+                                {% if billing_form.phone.errors %}<p class="checkout-field-error">{{ billing_form.phone.errors.0 }}</p>{% endif %}
+                            </div>
+                            <div class="checkout-field">
+                                <label for="billing-pincode">Billing postal code *</label>
+                                <input id="billing-pincode" type="text" name="billing_pincode" value="{% if billing_form %}{{ billing_form.zip_code.value|default:'' }}{% endif %}" maxlength="20">
+                                {% if billing_form.zip_code.errors %}<p class="checkout-field-error">{{ billing_form.zip_code.errors.0 }}</p>{% endif %}
+                            </div>
+                            <div class="checkout-field checkout-field-full">
+                                <label for="billing-address">Billing street address *</label>
+                                <textarea id="billing-address" name="billing_address" maxlength="200">{% if billing_form %}{{ billing_form.address_line1.value|default:'' }}{% endif %}</textarea>
+                                {% if billing_form.address_line1.errors %}<p class="checkout-field-error">{{ billing_form.address_line1.errors.0 }}</p>{% endif %}
+                            </div>
+                            <div class="checkout-field checkout-field-full">
+                                <label for="billing-address-line2">Apartment, suite, etc. <span>(optional)</span></label>
+                                <input id="billing-address-line2" type="text" name="billing_address_line2" value="{% if billing_form %}{{ billing_form.address_line2.value|default:'' }}{% endif %}" maxlength="200">
+                            </div>
+                            <div class="checkout-field">
+                                <label for="billing-city">Billing city *</label>
+                                <input id="billing-city" type="text" name="billing_city" value="{% if billing_form %}{{ billing_form.city.value|default:'' }}{% endif %}" maxlength="50">
+                                {% if billing_form.city.errors %}<p class="checkout-field-error">{{ billing_form.city.errors.0 }}</p>{% endif %}
+                            </div>
+                            <div class="checkout-field">
+                                <label for="billing-state">Billing state *</label>
+                                <input id="billing-state" type="text" name="billing_state" value="{% if billing_form %}{{ billing_form.state.value|default:'' }}{% endif %}" maxlength="50">
+                                {% if billing_form.state.errors %}<p class="checkout-field-error">{{ billing_form.state.errors.0 }}</p>{% endif %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr class="checkout-divider">
+                    <div class="checkout-panel-heading">
+                        <i class="fa-regular fa-credit-card" aria-hidden="true"></i>
+                        <div><h2 id="payment-heading">Payment method</h2><p>Choose your preferred payment method.</p></div>
+                    </div>
+                    <div class="checkout-payment-options" role="radiogroup" aria-labelledby="payment-heading">
+                        <label class="checkout-payment-option">
+                            <input type="radio" name="payment_method" value="cod"{% if selected_payment_method == 'cod' or not selected_payment_method %} checked{% endif %} required>
+                            <i class="fa-solid fa-truck" aria-hidden="true"></i>
+                            <span class="checkout-payment-copy"><strong>Cash on delivery</strong><small>Pay conveniently when your order arrives.</small></span>
+                        </label>
+                        <label class="checkout-payment-option">
+                            <input type="radio" name="payment_method" value="online"{% if selected_payment_method == 'online' %} checked{% endif %} required>
+                            <i class="fa-solid fa-credit-card" aria-hidden="true"></i>
+                            <span class="checkout-payment-copy"><strong>Online payment</strong><small>UPI, cards, and net banking confirmation.</small></span>
+                        </label>
+                    </div>
+                    {% if payment_error %}<p class="checkout-field-error">{{ payment_error }}</p>{% endif %}
+                    <button class="storefront-button checkout-submit" type="submit">Place order <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+                    <p class="cart-secure-note"><i class="fa-solid fa-lock" aria-hidden="true"></i> Your order details are securely associated with your account.</p>
+                </form>
+            </section>
+
+            <aside class="checkout-summary" aria-labelledby="checkout-summary-heading">
+                <h2 id="checkout-summary-heading">Your order</h2>
+                {% for item in cart_items %}
+                    <article class="checkout-summary-item">
+                        {% if item.product.image %}
+                            <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}" loading="lazy">
+                        {% elif item.product.category == 'women' %}
+                            <img src="{% static 'images/women.png' %}" alt="{{ item.product.name }}" loading="lazy">
+                        {% elif item.product.category == 'men' %}
+                            <img src="{% static 'images/men.png' %}" alt="{{ item.product.name }}" loading="lazy">
+                        {% else %}
+                            <img src="{% static 'images/kids.png' %}" alt="{{ item.product.name }}" loading="lazy">
+                        {% endif %}
+                        <div><h3>{{ item.product.name }}</h3><p>Qty {{ item.quantity }} · ₹{{ item.product.price|floatformat:2 }} each</p></div>
+                        <strong>₹{{ item.subtotal|floatformat:2 }}</strong>
+                    </article>
+                {% endfor %}
+                <div class="summary-line checkout-summary-subtotal"><span>Subtotal</span><strong>₹{{ total|floatformat:2 }}</strong></div>
+                <div class="summary-line"><span>Delivery</span><strong>Complimentary</strong></div>
+                <div class="summary-total"><span>Total</span><strong>₹{{ total|floatformat:2 }}</strong></div>
+                <a class="storefront-button storefront-button-secondary" href="{% url 'cart_view' %}">Return to bag</a>
+            </aside>
+        </div>
+    </div>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const toggle = document.getElementById('separate-billing-toggle');
+    const panel = document.getElementById('checkout-billing-fields');
+    if (!toggle || !panel) return;
+    const requiredIds = ['billing-name', 'billing-phone', 'billing-pincode', 'billing-address', 'billing-city', 'billing-state'];
+    const syncBilling = () => {
+        const active = toggle.checked;
+        panel.hidden = !active;
+        requiredIds.forEach((id) => {
+            const el = document.getElementById(id);
+            if (el) el.required = active;
+        });
+    };
+    toggle.addEventListener('change', syncBilling);
+    syncBilling();
+});
+</script>
+{% endblock %}

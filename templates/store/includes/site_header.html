@@ -1,0 +1,76 @@
+{% load static %}
+<div class="savira-topbar">{{ savira_announcement }}</div>
+<header class="savira-header">
+    <div class="savira-header-inner">
+        <a class="savira-brand-link" href="{% url 'home' %}" aria-label="SAVIRA home">
+            <img class="savira-brand-logo" src="{% static 'images/savira-logo.svg' %}" alt="SAVIRA">
+        </a>
+        <nav class="savira-nav-links" id="savira-navigation" data-savira-menu aria-label="Main navigation">
+            <a href="{% url 'home' %}"{% if request.resolver_match.url_name == 'home' %} aria-current="page"{% endif %}>Home</a>
+            <a href="{% url 'categories' %}"{% if request.resolver_match.url_name == 'categories' %} aria-current="page"{% endif %}>Categories</a>
+            <a href="{% url 'category' 'women' %}"{% if request.resolver_match.kwargs.category_name == 'women' %} aria-current="page"{% endif %}>Women</a>
+            <a href="{% url 'category' 'men' %}"{% if request.resolver_match.kwargs.category_name == 'men' %} aria-current="page"{% endif %}>Men</a>
+            <a href="{% url 'category' 'kids' %}"{% if request.resolver_match.kwargs.category_name == 'kids' %} aria-current="page"{% endif %}>Kids</a>
+            <a href="{% url 'about' %}"{% if request.resolver_match.url_name == 'about' %} aria-current="page"{% endif %}>About</a>
+            <a href="{% url 'contact' %}"{% if request.resolver_match.url_name == 'contact' %} aria-current="page"{% endif %}>Contact</a>
+        </nav>
+        <div class="savira-header-actions">
+            <div class="savira-search-wrap">
+                <button class="savira-icon-button savira-search-toggle" type="button" data-search-toggle aria-label="Open product search" aria-expanded="false" aria-controls="savira-search-form">
+                    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                </button>
+                <form class="savira-search-form" id="savira-search-form" action="{% url 'home' %}" method="get" role="search" data-search-form data-suggestions-url="{% url 'search_suggestions' %}" hidden>
+                    <label class="savira-visually-hidden" for="savira-search">Search products</label>
+                    <input id="savira-search" type="search" name="q" value="{{ request.GET.q|default:'' }}" placeholder="Search the collection" autocomplete="off">
+                    <button class="savira-icon-button" type="submit" aria-label="Search">
+                        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                    </button>
+                </form>
+                <div class="savira-search-results" data-search-results role="listbox" aria-label="Product suggestions" aria-live="polite" hidden></div>
+            </div>
+            <a class="savira-icon-button savira-cart-link" href="{% url 'cart_view' %}" aria-label="Shopping bag{% if cart_count %}, {{ cart_count }} items{% endif %}" title="Shopping bag">
+                <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+                <span class="savira-cart-count" data-cart-count{% if not cart_count %} hidden{% endif %}>{{ cart_count }}</span>
+            </a>
+            <a class="savira-icon-button savira-wishlist-link" href="{% url 'wishlist_view' %}" aria-label="Wishlist{% if wishlist_count %}, {{ wishlist_count }} items{% endif %}" title="Wishlist">
+                <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                <span class="savira-cart-count" data-wishlist-count{% if not wishlist_count %} hidden{% endif %}>{{ wishlist_count }}</span>
+            </a>
+            {% if user.is_authenticated %}
+                <div class="savira-account-wrap">
+                    <button class="savira-icon-button" type="button" data-account-toggle aria-label="Open account menu" aria-expanded="false" aria-controls="savira-account-menu" aria-haspopup="true">
+                        <i class="fa-regular fa-user" aria-hidden="true"></i><span class="savira-account-label">Account</span>
+                    </button>
+                    <div class="savira-account-menu" id="savira-account-menu" data-account-menu hidden>
+                        <p class="savira-account-name">{{ user.get_full_name|default:user.username }}</p>
+                        {% if user.email %}<p class="savira-account-email">{{ user.email }}</p>{% endif %}
+                        <a href="{% url 'account_profile' %}">My profile</a>
+                        <a href="{% url 'account_orders' %}">My orders</a>
+                        <form method="post" action="{% url 'logout_view' %}">
+                            {% csrf_token %}
+                            <button type="submit">Sign out <i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i></button>
+                        </form>
+                    </div>
+                </div>
+            {% else %}
+                <div class="savira-auth-links">
+                    <a href="{% url 'login_view' %}">Log in</a>
+                    <a href="{% url 'signup_view' %}">Sign up</a>
+                </div>
+            {% endif %}
+            <button class="savira-mobile-toggle" type="button" data-savira-menu-toggle aria-label="Open navigation" aria-expanded="false" aria-controls="savira-navigation">
+                <i class="fa-solid fa-bars" aria-hidden="true"></i>
+            </button>
+        </div>
+    </div>
+</header>
+{% if messages %}
+    <div class="savira-messages" role="status" aria-live="polite">
+        {% for message in messages %}
+            <div class="savira-message savira-message-{{ message.tags|default:'info' }}" data-auto-dismiss-message="{{ message.tags|default:'info' }}">
+                <span>{{ message }}</span>
+                <button type="button" aria-label="Dismiss message" data-dismiss-message><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+            </div>
+        {% endfor %}
+    </div>
+{% endif %}

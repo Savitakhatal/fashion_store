@@ -1,0 +1,86 @@
+{% extends 'store/account_base.html' %}
+{% load static %}
+{% block account_title %}Track Order #{{ order.pk }} | SAVIRA{% endblock %}
+{% block page_heading %}Track Order #{{ order.pk }}{% endblock %}
+{% block page_description %}Real-time delivery milestone progress for your SAVIRA order.{% endblock %}
+{% block account_content %}
+    <div class="account-panel-heading">
+        <div>
+            <h2>Shipment &amp; Status Timeline</h2>
+            <p class="order-detail-status-line">
+                Current status:
+                <span class="order-status-badge order-status-{{ order.status_slug }}">{{ order.display_status }}</span>
+            </p>
+        </div>
+        <div class="order-detail-top-actions">
+            <a class="account-button-secondary" href="{% url 'account_order_detail' order.pk %}">
+                <i class="fa-regular fa-eye" aria-hidden="true"></i> View Order Details
+            </a>
+            <a class="account-button-secondary" href="{% url 'account_orders' %}">
+                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> My Orders
+            </a>
+        </div>
+    </div>
+
+    <div class="order-card-meta-bar">
+        <div>
+            <span>Order ID</span>
+            <strong>#{{ order.pk }}</strong>
+        </div>
+        <div>
+            <span>Order Date</span>
+            <strong>{{ order.ordered_date|date:'M j, Y · g:i A' }}</strong>
+        </div>
+        <div>
+            <span>Tracking Number</span>
+            <strong>{{ order.tracking_number|default:'Assigned at dispatch' }}</strong>
+        </div>
+        <div>
+            <span>Total Amount</span>
+            <strong>₹{{ order.total_price|floatformat:2 }}</strong>
+        </div>
+    </div>
+
+    <section class="order-tracking-card" aria-label="Order tracking milestones">
+        {% include 'store/includes/order_timeline.html' with order=order tracking_steps=tracking_steps %}
+    </section>
+
+    <div class="order-info-columns order-track-info-columns">
+        <section class="order-info-box">
+            <h3><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Delivery Destination</h3>
+            {% with shipping_lines=order.get_shipping_lines %}
+                {% if shipping_lines %}
+                    <p class="order-address-lines">
+                        {% for line in shipping_lines %}{{ line }}{% if not forloop.last %}<br>{% endif %}{% endfor %}
+                    </p>
+                {% else %}
+                    <p class="account-muted">Shipping address not recorded.</p>
+                {% endif %}
+            {% endwith %}
+        </section>
+
+        <section class="order-info-box">
+            <h3><i class="fa-solid fa-headset" aria-hidden="true"></i> Need Help With This Delivery?</h3>
+            <p class="account-muted" style="margin:0 0 12px;">Reach our Maharashtra customer care desk anytime with Order #{{ order.pk }}.</p>
+            <div class="order-card-actions">
+                <a class="account-button-secondary" href="{% url 'contact' %}">Contact Support</a>
+                <a class="account-button-secondary" href="{% url 'download_order_invoice' order.pk %}">Download Invoice</a>
+            </div>
+        </section>
+    </div>
+
+    <div class="order-card-actions order-detail-footer-actions">
+        {% if order.can_cancel %}
+            <form class="order-cancel-form" method="post" action="{% url 'cancel_order' order.pk %}" data-cancel-order-form>
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                <button class="account-button-danger-outline" type="submit">
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i> Cancel Order
+                </button>
+            </form>
+        {% endif %}
+        <a class="account-button" href="{% url 'category' 'all' %}">
+            <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i> Continue Shopping
+        </a>
+    </div>
+{% endblock %}

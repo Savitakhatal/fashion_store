@@ -1,0 +1,167 @@
+{% extends 'store/base.html' %}
+{% load static %}
+{% block title %}{{ product.name }} | SAVIRA{% endblock %}
+{% block extra_head %}
+    <meta name="description" content="Discover {{ product.name }} from the SAVIRA collection.">
+    <link rel="stylesheet" href="{% static 'css/storefront.css' %}">
+{% endblock %}
+{% block extra_scripts %}<script src="{% static 'js/storefront.js' %}" defer></script>{% endblock %}
+{% block content %}
+<main class="storefront-page">
+    <div class="storefront-container">
+        <nav class="storefront-breadcrumb" aria-label="Breadcrumb">
+            <a href="{% url 'home' %}">Home</a><i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+            <a href="{% url 'category' product.category %}">{{ product.get_category_display }}</a><i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+            <span aria-current="page">{{ product.name }}</span>
+        </nav>
+
+        <section class="product-detail-layout" aria-labelledby="product-title">
+            <div class="product-gallery">
+                <div class="product-main-image">
+                    {% if product.image %}
+                        <img data-product-main-image src="{{ product.image.url }}" alt="{{ product.name }}" fetchpriority="high">
+                    {% elif product.category == 'women' %}
+                        <img data-product-main-image src="{% static 'images/women.png' %}" alt="{{ product.name }}" fetchpriority="high">
+                    {% elif product.category == 'men' %}
+                        <img data-product-main-image src="{% static 'images/men.png' %}" alt="{{ product.name }}" fetchpriority="high">
+                    {% else %}
+                        <img data-product-main-image src="{% static 'images/kids.png' %}" alt="{{ product.name }}" fetchpriority="high">
+                    {% endif %}
+                </div>
+                {% if product.images.all %}
+                    <div class="product-thumbnails" aria-label="More product images">
+                        {% if product.image %}
+                            <button class="product-thumbnail is-active" type="button" data-product-thumbnail data-image-url="{{ product.image.url }}" aria-label="Show main product image" aria-pressed="true">
+                                <img src="{{ product.image.url }}" alt="" loading="lazy">
+                            </button>
+                        {% endif %}
+                        {% for image in product.images.all %}
+                            {% if image.image %}
+                                <button class="product-thumbnail" type="button" data-product-thumbnail data-image-url="{{ image.image.url }}" aria-label="Show another view of {{ product.name }}" aria-pressed="false">
+                                    <img src="{{ image.image.url }}" alt="" loading="lazy">
+                                </button>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="product-detail-copy">
+                <p class="storefront-eyebrow">The SAVIRA edit / {{ product.get_category_display }}</p>
+                <h1 id="product-title">{{ product.name }}</h1>
+                <div class="product-rating">
+                    {% if review_count %}
+                        <span class="product-rating-stars" aria-label="{{ average_rating|floatformat:1 }} out of 5 stars">{% for star in "12345" %}{% if forloop.counter <= average_rating|floatformat:0|add:0 %}★{% else %}☆{% endif %}{% endfor %}</span>
+                        <span>{{ average_rating|floatformat:1 }} · {{ review_count }} review{{ review_count|pluralize }}</span>
+                    {% else %}
+                        <span>Thoughtfully selected for you</span>
+                    {% endif %}
+                </div>
+                <div class="product-detail-pricing">
+                    <p class="product-price">₹{{ product.price|floatformat:2 }}</p>
+                    {% if product.discount_percentage %}
+                        <span class="product-detail-original-price">₹{{ product.original_price|floatformat:2 }}</span>
+                        <span class="product-detail-discount">{{ product.discount_percentage }}% off</span>
+                    {% endif %}
+                </div>
+                <p class="product-tax-note">Price shown in Indian rupees.</p>
+                {% if product.description %}<div class="product-description">{{ product.description }}</div>{% endif %}
+                <form class="product-wishlist-form" method="post" action="{% url 'toggle_wishlist' product.id %}" data-wishlist-form data-wishlist-product-id="{{ product.id }}">
+                    {% csrf_token %}
+                    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                    <button class="savira-wishlist-button savira-wishlist-button-labeled{% if product.id in wishlist_product_ids %} is-wishlisted{% endif %}" type="submit" data-product-name="{{ product.name }}" aria-label="{% if product.id in wishlist_product_ids %}Remove {{ product.name }} from wishlist{% else %}Add {{ product.name }} to wishlist{% endif %}" aria-pressed="{% if product.id in wishlist_product_ids %}true{% else %}false{% endif %}">
+                        <i class="{% if product.id in wishlist_product_ids %}fa-solid{% else %}fa-regular{% endif %} fa-heart" aria-hidden="true"></i>
+                        <span>{% if product.id in wishlist_product_ids %}Saved to wishlist{% else %}Add to wishlist{% endif %}</span>
+                    </button>
+                </form>
+
+                <hr class="product-detail-rule">
+                <p class="product-category-note"><strong>Collection</strong><span>{{ product.get_category_display }}</span></p>
+                <hr class="product-detail-rule">
+
+                <label class="product-quantity-label" for="product-quantity">Quantity</label>
+                <div class="product-quantity-control">
+                    <button type="button" data-quantity-step="-1" aria-label="Decrease quantity">−</button>
+                    <input id="product-quantity" type="number" data-product-quantity value="1" min="1" max="99" inputmode="numeric">
+                    <button type="button" data-quantity-step="1" aria-label="Increase quantity">+</button>
+                </div>
+
+                <div class="product-purchase-actions">
+                    <form method="post" action="{% url 'add_to_cart' product.id %}" data-lock-submit data-quantity-form>
+                        {% csrf_token %}
+                        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                        <input type="hidden" name="quantity" value="1">
+                        <button class="storefront-button" type="submit"><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i> Add to bag</button>
+                    </form>
+                    <form method="post" action="{% url 'buy_now' product.id %}" data-lock-submit data-quantity-form>
+                        {% csrf_token %}
+                        <input type="hidden" name="quantity" value="1">
+                        <button class="storefront-button storefront-button-secondary" type="submit">Buy now <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+                    </form>
+                </div>
+
+                <ul class="product-promise-list">
+                    <li><i class="fa-solid fa-truck-fast" aria-hidden="true"></i><span>Delivery details are collected securely at checkout.</span></li>
+                    <li><i class="fa-solid fa-box" aria-hidden="true"></i><span>Review your bag and total before placing an order.</span></li>
+                    <li><i class="fa-regular fa-circle-user" aria-hidden="true"></i><span>Your order history is available in your account.</span></li>
+                </ul>
+            </div>
+        </section>
+
+        {% if related_products %}
+            <section class="product-related" aria-labelledby="related-products-heading">
+                <div class="product-related-heading">
+                    <div><p class="storefront-eyebrow">More to discover</p><h2 id="related-products-heading">Related pieces</h2></div>
+                    <a class="savira-text-link" href="{% url 'category' product.category %}">View collection <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                </div>
+                <div class="savira-product-grid">
+                    {% for product in related_products %}
+                        {% include 'store/includes/product_card.html' with product=product %}
+                    {% endfor %}
+                </div>
+            </section>
+        {% endif %}
+
+        <section class="product-reviews" aria-labelledby="product-reviews-heading">
+            <div class="product-reviews-heading">
+                <div><p class="storefront-eyebrow">From the SAVIRA community</p><h2 id="product-reviews-heading">Customer reviews</h2></div>
+            </div>
+            {% if reviews %}
+                <div class="product-reviews-list">
+                    {% for review in reviews|slice:":6" %}
+                        <article class="product-review">
+                            <p class="product-review-stars" aria-label="{{ review.rating }} out of 5 stars">{% for star in "12345" %}{% if forloop.counter <= review.rating %}★{% else %}☆{% endif %}{% endfor %}</p>
+                            <blockquote>{{ review.comment }}</blockquote>
+                            <p>{{ review.user.get_full_name|default:review.user.username }} · {{ review.created_at|date:"j M Y" }}</p>
+                        </article>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="product-reviews-empty">No customer reviews yet. Share your thoughts below after trying this piece.</p>
+            {% endif %}
+
+            <form class="product-review-form" method="post" action="{% url 'add_review' product.id %}" data-lock-submit>
+                {% csrf_token %}
+                <h3>Write a review</h3>
+                <div class="product-review-form-grid">
+                    <div class="catalog-field">
+                        <label for="review-rating">Rating</label>
+                        <select id="review-rating" name="rating" required>
+                            <option value="5">5 Stars — Excellent</option>
+                            <option value="4">4 Stars — Very Good</option>
+                            <option value="3">3 Stars — Good</option>
+                            <option value="2">2 Stars — Fair</option>
+                            <option value="1">1 Star — Poor</option>
+                        </select>
+                    </div>
+                    <div class="catalog-field product-review-comment-field">
+                        <label for="review-comment">Your review</label>
+                        <textarea id="review-comment" name="comment" rows="3" minlength="5" placeholder="Share your thoughts on fit, fabric, and styling..." required></textarea>
+                    </div>
+                </div>
+                <button class="storefront-button" type="submit">Submit review <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+            </form>
+        </section>
+    </div>
+</main>
+{% endblock %}

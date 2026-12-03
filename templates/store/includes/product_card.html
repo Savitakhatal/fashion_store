@@ -1,0 +1,40 @@
+{% load static %}
+<article class="savira-product-card">
+    <a class="savira-product-image" href="{% url 'product_detail' product.id %}" aria-label="View {{ product.name }}">
+        {% if product.image %}
+            <img src="{{ product.image.url }}" alt="{{ product.name }}" loading="lazy">
+        {% else %}
+            {% if product.category == 'women' %}
+                <img src="{% static 'images/women.png' %}" alt="{{ product.name }}" loading="lazy">
+            {% elif product.category == 'men' %}
+                <img src="{% static 'images/men.png' %}" alt="{{ product.name }}" loading="lazy">
+            {% else %}
+                <img src="{% static 'images/kids.png' %}" alt="{{ product.name }}" loading="lazy">
+            {% endif %}
+        {% endif %}
+        <span class="savira-product-view">View details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+    </a>
+    <form class="savira-wishlist-form" method="post" action="{% url 'toggle_wishlist' product.id %}" data-wishlist-form data-wishlist-product-id="{{ product.id }}">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        <button class="savira-wishlist-button{% if product.id in wishlist_product_ids %} is-wishlisted{% endif %}" type="submit" data-product-name="{{ product.name }}" aria-label="{% if product.id in wishlist_product_ids %}Remove {{ product.name }} from wishlist{% else %}Add {{ product.name }} to wishlist{% endif %}" aria-pressed="{% if product.id in wishlist_product_ids %}true{% else %}false{% endif %}">
+            <i class="{% if product.id in wishlist_product_ids %}fa-solid{% else %}fa-regular{% endif %} fa-heart" aria-hidden="true"></i>
+        </button>
+    </form>
+    <div class="savira-product-info">
+        <p class="savira-product-category">{{ product.get_category_display }}</p>
+        <h3><a href="{% url 'product_detail' product.id %}">{{ product.name }}</a></h3>
+        <div class="savira-product-pricing">
+            <p class="savira-product-price">₹{{ product.price|floatformat:2 }}</p>
+            {% if product.discount_percentage %}
+                <span class="savira-product-original-price">₹{{ product.original_price|floatformat:2 }}</span>
+                <span class="savira-product-discount">{{ product.discount_percentage }}% off</span>
+            {% endif %}
+        </div>
+        <form method="post" action="{% url 'add_to_cart' product.id %}" data-lock-submit data-ajax-cart>
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ request.get_full_path }}">
+            <button class="savira-add-button" type="submit"><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i> Add to bag</button>
+        </form>
+    </div>
+</article>

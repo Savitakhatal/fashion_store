@@ -1,0 +1,328 @@
+{% extends 'store/base.html' %}
+{% load static %}
+
+{% block title %}Contact Us | SAVIRA{% endblock %}
+
+{% block extra_head %}
+    <meta name="description" content="Get in touch with SAVIRA customer care for order inquiries, sizing guidance, returns, and general support.">
+    <link rel="stylesheet" href="{% static 'css/contact.css' %}">
+{% endblock %}
+
+{% block extra_scripts %}
+    <script src="{% static 'js/contact.js' %}" defer></script>
+{% endblock %}
+
+{% block content %}
+<main class="contact-page">
+    <!-- 1. Contact Hero Section -->
+    <section class="contact-hero" aria-labelledby="contact-hero-heading">
+        <div class="contact-container">
+            <nav class="contact-breadcrumb" aria-label="Breadcrumb">
+                <a href="{% url 'home' %}">Home</a>
+                <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                <span aria-current="page">Contact Us</span>
+            </nav>
+
+            <div class="contact-hero-grid">
+                <div class="contact-hero-copy">
+                    <p class="contact-eyebrow">SAVIRA Client Concierge</p>
+                    <h1 id="contact-hero-heading">Get in Touch With Savira</h1>
+                    <p class="contact-hero-subtitle">We're here to help! Have a question, suggestion, or need assistance with your order? We'd love to hear from you.</p>
+                    <div class="contact-hero-actions">
+                        <a class="contact-btn-primary" href="#contact-form-section">
+                            <span>Send a Message</span>
+                            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                        <a class="contact-btn-secondary" href="#contact-faq">
+                            <span>Browse FAQs</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="contact-hero-visual">
+                    <div class="contact-hero-frame">
+                        <img src="{% static 'images/trending-new-arrivals.webp' %}" alt="Curated SAVIRA fashion wardrobe and shopping collection">
+                    </div>
+                    <div class="contact-hero-badge">
+                        <span class="contact-hero-badge-icon" aria-hidden="true">
+                            <i class="fa-solid fa-bag-shopping"></i>
+                        </span>
+                        <div>
+                            <strong>Dedicated Order &amp; Style Care</strong>
+                            <span>Thoughtful assistance for every SAVIRA shopping experience</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Contact Information -->
+    <section class="contact-info-section" aria-label="Contact information">
+        <div class="contact-container">
+            <div class="contact-info-grid">
+                <article class="contact-info-card">
+                    <div class="contact-info-icon" aria-hidden="true">
+                        <i class="fa-regular fa-envelope"></i>
+                    </div>
+                    <p class="contact-info-label">Email Support</p>
+                    <h2 class="contact-info-value">
+                        <a href="mailto:{{ savira_contact_email|default:'savitakhatl96@gmail.com' }}">{{ savira_contact_email|default:'savitakhatl96@gmail.com' }}</a>
+                    </h2>
+                    <p class="contact-info-meta">Write to us anytime. Our team typically responds within 24 hours.</p>
+                </article>
+
+                <article class="contact-info-card">
+                    <div class="contact-info-icon" aria-hidden="true">
+                        <i class="fa-solid fa-phone"></i>
+                    </div>
+                    <p class="contact-info-label">Phone Support</p>
+                    <h2 class="contact-info-value">
+                        <a href="tel:{{ savira_contact_phone_uri|default:'+919175018820' }}">{{ savira_contact_phone|default:'+91 9175018820' }}</a>
+                    </h2>
+                    <p class="contact-info-meta">Available Monday to Saturday, 10:00 AM – 7:00 PM IST.</p>
+                </article>
+
+                <article class="contact-info-card">
+                    <div class="contact-info-icon" aria-hidden="true">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+                    <p class="contact-info-label">Our Location</p>
+                    <h2 class="contact-info-value">{{ savira_contact_location|default:'Maharashtra, India' }}</h2>
+                    <p class="contact-info-meta">SAVIRA Fashion Studio &amp; Client Care Desk.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Contact Form -->
+    <section class="contact-form-section" id="contact-form-section" aria-labelledby="contact-form-heading">
+        <div class="contact-container">
+            <div class="contact-form-layout">
+                <div class="contact-form-aside">
+                    <p class="contact-eyebrow">Direct Inquiry</p>
+                    <h2 id="contact-form-heading">How Can We Assist You Today?</h2>
+                    <p>Whether you are checking on a shipment, requesting a return, or looking for sizing advice on a piece from our latest collection, share a few details below and we will take care of the rest.</p>
+
+                    <ul class="contact-care-notes">
+                        <li>
+                            <i class="fa-solid fa-receipt" aria-hidden="true"></i>
+                            <div>
+                                <strong>Have an Order ID?</strong>
+                                Include your order reference so our team can look up your shipment immediately.
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-ruler-combined" aria-hidden="true"></i>
+                            <div>
+                                <strong>Styling &amp; Sizing Questions</strong>
+                                Ask about fabric feel, measurements, or pairing ideas before you check out.
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fa-regular fa-comment-dots" aria-hidden="true"></i>
+                            <div>
+                                <strong>Feedback &amp; Suggestions</strong>
+                                We value every note from the SAVIRA community to keep improving your experience.
+                            </div>
+                        </li>
+                    </ul>
+
+                    {% if user.is_authenticated %}
+                        <a class="contact-care-link" href="{% url 'account_orders' %}">
+                            <span>View your orders</span>
+                            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                    {% else %}
+                        <a class="contact-care-link" href="{% url 'login_view' %}?next={% url 'account_orders' %}">
+                            <span>Sign in to track orders</span>
+                            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                    {% endif %}
+                </div>
+
+                <div class="contact-form-card">
+                    {% if contact_submitted %}
+                        <div class="contact-alert contact-alert-success" role="status">
+                            <span class="contact-alert-icon" aria-hidden="true">✓</span>
+                            <div>
+                                <strong>Message Sent Successfully</strong>
+                                <p>Thank you for reaching out to SAVIRA. We have received your inquiry and our support team will reply soon.</p>
+                            </div>
+                        </div>
+                    {% endif %}
+
+                    {% if form.errors %}
+                        <div class="contact-alert contact-alert-error" role="alert">
+                            <span class="contact-alert-icon" aria-hidden="true">!</span>
+                            <div>
+                                <strong>Please check your details</strong>
+                                <p>Some fields require attention. Review the highlighted inputs below and submit again.</p>
+                            </div>
+                        </div>
+                    {% endif %}
+
+                    <form method="post" action="{% url 'contact' %}" novalidate data-contact-form>
+                        {% csrf_token %}
+                        <div class="contact-form-grid">
+                            <div class="contact-field{% if form.full_name.errors %} has-error{% endif %}">
+                                <label for="{{ form.full_name.id_for_label }}">Full Name <span class="contact-required" aria-hidden="true">*</span></label>
+                                {{ form.full_name }}
+                                <p class="contact-field-error" data-field-error="full_name"{% if not form.full_name.errors %} hidden{% endif %}>
+                                    {% if form.full_name.errors %}{{ form.full_name.errors.0 }}{% endif %}
+                                </p>
+                            </div>
+
+                            <div class="contact-field{% if form.email.errors %} has-error{% endif %}">
+                                <label for="{{ form.email.id_for_label }}">Email Address <span class="contact-required" aria-hidden="true">*</span></label>
+                                {{ form.email }}
+                                <p class="contact-field-error" data-field-error="email"{% if not form.email.errors %} hidden{% endif %}>
+                                    {% if form.email.errors %}{{ form.email.errors.0 }}{% endif %}
+                                </p>
+                            </div>
+
+                            <div class="contact-field{% if form.phone.errors %} has-error{% endif %}">
+                                <label for="{{ form.phone.id_for_label }}">Phone Number <span class="contact-required" aria-hidden="true">*</span></label>
+                                {{ form.phone }}
+                                <p class="contact-field-error" data-field-error="phone"{% if not form.phone.errors %} hidden{% endif %}>
+                                    {% if form.phone.errors %}{{ form.phone.errors.0 }}{% endif %}
+                                </p>
+                            </div>
+
+                            <div class="contact-field{% if form.subject.errors %} has-error{% endif %}">
+                                <label for="{{ form.subject.id_for_label }}">Subject <span class="contact-required" aria-hidden="true">*</span></label>
+                                {{ form.subject }}
+                                <p class="contact-field-error" data-field-error="subject"{% if not form.subject.errors %} hidden{% endif %}>
+                                    {% if form.subject.errors %}{{ form.subject.errors.0 }}{% endif %}
+                                </p>
+                            </div>
+
+                            <div class="contact-field contact-field-full{% if form.order_id.errors %} has-error{% endif %}">
+                                <label for="{{ form.order_id.id_for_label }}">Order ID <span class="contact-optional">(Optional)</span></label>
+                                {{ form.order_id }}
+                                <p class="contact-field-error" data-field-error="order_id"{% if not form.order_id.errors %} hidden{% endif %}>
+                                    {% if form.order_id.errors %}{{ form.order_id.errors.0 }}{% endif %}
+                                </p>
+                            </div>
+
+                            <div class="contact-field contact-field-full{% if form.message.errors %} has-error{% endif %}">
+                                <label for="{{ form.message.id_for_label }}">Message <span class="contact-required" aria-hidden="true">*</span></label>
+                                {{ form.message }}
+                                <p class="contact-field-error" data-field-error="message"{% if not form.message.errors %} hidden{% endif %}>
+                                    {% if form.message.errors %}{{ form.message.errors.0 }}{% endif %}
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="contact-form-footer">
+                            <p class="contact-privacy-note"><i class="fa-solid fa-lock" aria-hidden="true"></i> Your details are kept private and used only to assist you.</p>
+                            <button class="contact-submit-btn" type="submit">
+                                <span>Submit Message</span>
+                                <i class="fa-regular fa-paper-plane" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Why Contact Savira? -->
+    <section class="contact-why-section" aria-labelledby="contact-why-heading">
+        <div class="contact-container">
+            <div class="contact-section-head">
+                <p class="contact-eyebrow">The SAVIRA Standard</p>
+                <h2 id="contact-why-heading">Why Contact Savira?</h2>
+                <p>Every interaction is backed by attentive service and a commitment to effortless fashion shopping.</p>
+            </div>
+
+            <div class="contact-why-grid">
+                <article class="contact-why-card">
+                    <div class="contact-why-icon" aria-hidden="true">
+                        <i class="fa-solid fa-headset"></i>
+                    </div>
+                    <h3>Quick Customer Support</h3>
+                    <p>Connect directly with our dedicated support specialists for prompt, thoughtful answers to sizing, product, and account questions.</p>
+                </article>
+
+                <article class="contact-why-card">
+                    <div class="contact-why-icon" aria-hidden="true">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h3>Secure Shopping Experience</h3>
+                    <p>Shop with complete peace of mind—your account, personal information, and order details are safeguarded at every step.</p>
+                </article>
+
+                <article class="contact-why-card">
+                    <div class="contact-why-icon" aria-hidden="true">
+                        <i class="fa-solid fa-box-open"></i>
+                    </div>
+                    <h3>Easy Order Assistance</h3>
+                    <p>Need to check a delivery timeline, update shipping details, or arrange a return? We make post-purchase support simple and smooth.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. FAQ Section -->
+    <section class="contact-faq-section" id="contact-faq" aria-labelledby="contact-faq-heading">
+        <div class="contact-container">
+            <div class="contact-section-head">
+                <p class="contact-eyebrow">Helpful Answers</p>
+                <h2 id="contact-faq-heading">Frequently Asked Questions</h2>
+                <p>Quick answers to the most common questions about SAVIRA orders, delivery, returns, and support.</p>
+            </div>
+
+            <div class="contact-faq-list">
+                <div class="contact-faq-item is-open">
+                    <button class="contact-faq-trigger" type="button" data-faq-trigger aria-expanded="true" aria-controls="faq-panel-1" id="faq-trigger-1">
+                        <span>How can I track my order?</span>
+                        <span class="contact-faq-chevron" aria-hidden="true"><i class="fa-solid fa-chevron-down"></i></span>
+                    </button>
+                    <div class="contact-faq-panel" id="faq-panel-1" role="region" aria-labelledby="faq-trigger-1">
+                        <div class="contact-faq-panel-inner">
+                            <p>Sign in to your SAVIRA account and open <a href="{% url 'account_orders' %}">My Orders</a> to view your live order status and details. You can also share your Order ID in the contact form above if you need a status update.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-faq-item">
+                    <button class="contact-faq-trigger" type="button" data-faq-trigger aria-expanded="false" aria-controls="faq-panel-2" id="faq-trigger-2">
+                        <span>How can I return a product?</span>
+                        <span class="contact-faq-chevron" aria-hidden="true"><i class="fa-solid fa-chevron-down"></i></span>
+                    </button>
+                    <div class="contact-faq-panel" id="faq-panel-2" role="region" aria-labelledby="faq-trigger-2">
+                        <div class="contact-faq-panel-inner">
+                            <p>Unused items in their original condition with tags intact are eligible for easy returns or size exchanges within 7 days of delivery. Select <strong>Returns &amp; Exchanges</strong> in the contact form above with your Order ID, and our team will guide you through pickup.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-faq-item">
+                    <button class="contact-faq-trigger" type="button" data-faq-trigger aria-expanded="false" aria-controls="faq-panel-3" id="faq-trigger-3">
+                        <span>How long does delivery take?</span>
+                        <span class="contact-faq-chevron" aria-hidden="true"><i class="fa-solid fa-chevron-down"></i></span>
+                    </button>
+                    <div class="contact-faq-panel" id="faq-panel-3" role="region" aria-labelledby="faq-trigger-3">
+                        <div class="contact-faq-panel-inner">
+                            <p>Orders are typically dispatched within 24–48 hours and delivered within 3–5 business days across Maharashtra and major Indian cities, or 5–7 business days for other serviceable pin codes.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-faq-item">
+                    <button class="contact-faq-trigger" type="button" data-faq-trigger aria-expanded="false" aria-controls="faq-panel-4" id="faq-trigger-4">
+                        <span>How can I contact customer support?</span>
+                        <span class="contact-faq-chevron" aria-hidden="true"><i class="fa-solid fa-chevron-down"></i></span>
+                    </button>
+                    <div class="contact-faq-panel" id="faq-panel-4" role="region" aria-labelledby="faq-trigger-4">
+                        <div class="contact-faq-panel-inner">
+                            <p>You can reach SAVIRA Customer Care anytime via the <a href="#contact-form-section">contact form above</a>, by emailing <a href="mailto:{{ savira_contact_email|default:'savitakhatl96@gmail.com' }}">{{ savira_contact_email|default:'savitakhatl96@gmail.com' }}</a>, or by calling <a href="tel:{{ savira_contact_phone_uri|default:'+919175018820' }}">{{ savira_contact_phone|default:'+91 9175018820' }}</a> between 10:00 AM and 7:00 PM IST (Monday–Saturday).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+{% endblock %}

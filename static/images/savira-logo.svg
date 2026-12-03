@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 100" role="img" aria-labelledby="logo-title">
+  <title id="logo-title">SAVIRA</title>
+  <circle cx="50" cy="50" r="39" fill="none" stroke="#111111" stroke-width="2"/>
+  <text x="50" y="66" text-anchor="middle" fill="#111111" font-family="Georgia, 'Times New Roman', serif" font-size="51" font-weight="500">S</text>
+  <text x="111" y="68" fill="#111111" font-family="Georgia, 'Times New Roman', serif" font-size="59" font-weight="500" letter-spacing="9">SAVIRA</text>
+</svg>

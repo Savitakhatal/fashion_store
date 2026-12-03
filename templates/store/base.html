@@ -1,0 +1,24 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Discover considered everyday fashion at SAVIRA.">
+    <title>{% block title %}SAVIRA{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/site-brand.css' %}">
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    {% include 'store/includes/site_header.html' %}
+    {% block content %}{% endblock %}
+    {% include 'store/includes/site_footer.html' %}
+    <div class="savira-live-feedback" data-savira-feedback role="status" aria-live="polite" hidden></div>
+    <script src="{% static 'js/site-brand.js' %}" defer></script>
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,39 @@
+{% if order.is_cancelled %}
+    <div class="order-cancelled-banner" role="status">
+        <span class="order-cancelled-icon" aria-hidden="true"><i class="fa-solid fa-ban"></i></span>
+        <div>
+            <strong>Order Cancelled</strong>
+            <p>This order was cancelled and will not be shipped.{% if order.payment_status == 'Refunded' %} Payment status has been marked as Refunded.{% endif %}</p>
+        </div>
+    </div>
+{% else %}
+    <ol class="order-timeline" aria-label="Order tracking progress">
+        {% for step in tracking_steps %}
+            {% with step_index=forloop.counter0 current_index=order.tracking_step_index %}
+                <li class="order-timeline-step{% if step_index < current_index %} is-complete{% elif step_index == current_index %} is-current{% endif %}">
+                    <div class="order-timeline-marker" aria-hidden="true">
+                        {% if step_index < current_index or current_index == 5 and step_index == 5 %}
+                            <i class="fa-solid fa-check"></i>
+                        {% elif step_index == current_index %}
+                            <span class="order-timeline-dot"></span>
+                        {% else %}
+                            <span>{{ forloop.counter }}</span>
+                        {% endif %}
+                    </div>
+                    <div class="order-timeline-copy">
+                        <strong>{{ step }}</strong>
+                        <span>
+                            {% if step == 'Order Placed' %}We received your order on {{ order.ordered_date|date:'M j, Y' }}.
+                            {% elif step == 'Order Confirmed' %}Payment and item availability verified.
+                            {% elif step == 'Processing' %}Your pieces are being carefully packed.
+                            {% elif step == 'Shipped' %}Handed over to our courier partner.
+                            {% elif step == 'Out for Delivery' %}On the way to your delivery address.
+                            {% elif step == 'Delivered' %}Delivered to your address.
+                            {% endif %}
+                        </span>
+                    </div>
+                </li>
+            {% endwith %}
+        {% endfor %}
+    </ol>
+{% endif %}

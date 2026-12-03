@@ -1,0 +1,108 @@
+{% extends 'store/base.html' %}
+{% load static %}
+
+{% block title %}Categories | SAVIRA{% endblock %}
+
+{% block extra_head %}
+    <meta name="description" content="Explore SAVIRA fashion categories — curated edits for women, men, kids, and seasonal wardrobe staples.">
+    <link rel="stylesheet" href="{% static 'css/categories.css' %}">
+{% endblock %}
+
+{% block content %}
+<main class="categories-page">
+    <section class="categories-hero" aria-labelledby="categories-hero-heading">
+        <div class="categories-container">
+            <nav class="categories-breadcrumb" aria-label="Breadcrumb">
+                <a href="{% url 'home' %}">Home</a>
+                <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                <span aria-current="page">Categories</span>
+            </nav>
+
+            <div class="categories-hero-inner">
+                <div class="categories-hero-copy">
+                    <p class="categories-eyebrow">The SAVIRA Collections</p>
+                    <h1 id="categories-hero-heading">Shop by Category</h1>
+                    <p>Discover considered garments crafted for everyday elegance. Browse our collections below to find silhouettes tailored for every wardrobe and occasion.</p>
+                </div>
+                <div class="categories-hero-action">
+                    <a class="categories-hero-btn" href="{% url 'category' 'all' %}">
+                        <span>View All {{ total_products }} Pieces</span>
+                        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="categories-grid-section" aria-labelledby="categories-grid-heading">
+        <div class="categories-container">
+            <div class="categories-section-header">
+                <div>
+                    <p class="categories-eyebrow">Curated Departments</p>
+                    <h2 id="categories-grid-heading">Explore Every Collection</h2>
+                </div>
+                <p class="categories-section-meta">{{ categories|length }} active categor{{ categories|length|pluralize:'y,ies' }} · {{ total_products }} product{{ total_products|pluralize }}</p>
+            </div>
+
+            {% if categories %}
+                <div class="categories-grid">
+                    {% for category in categories %}
+                        <a class="category-showcase-card" href="{% url 'category' category.slug %}" aria-label="Explore {{ category.name }} category">
+                            <div class="category-card-media">
+                                <span class="category-count-badge">{{ category.product_count }} Piece{{ category.product_count|pluralize }}</span>
+                                {% if category.image %}
+                                    <img src="{{ category.image.url }}" alt="{{ category.name }} collection at SAVIRA" loading="lazy">
+                                {% else %}
+                                    <div class="category-card-fallback" aria-hidden="true">
+                                        <span class="category-card-fallback-letter">{{ category.name|slice:":1"|upper }}</span>
+                                        <span>SAVIRA Edit</span>
+                                    </div>
+                                {% endif %}
+                            </div>
+                            <div class="category-card-body">
+                                <h3>{{ category.name }}</h3>
+                                <p class="category-card-desc">
+                                    {% if category.description %}
+                                        {{ category.description|truncatewords:18 }}
+                                    {% else %}
+                                        Thoughtfully curated pieces in our {{ category.name }} collection for everyday wear.
+                                    {% endif %}
+                                </p>
+                                <div class="category-card-footer">
+                                    <span class="category-explore-btn">
+                                        <span>Explore Category</span>
+                                        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        </a>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="categories-empty">
+                    <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+                    <h2>No categories available right now</h2>
+                    <p>New collections are being curated. You can still browse all available pieces in the store.</p>
+                    <a class="categories-hero-btn" href="{% url 'category' 'all' %}">Browse All Products <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                </div>
+            {% endif %}
+        </div>
+    </section>
+
+    <section class="categories-spotlight" aria-label="Browse complete collection">
+        <div class="categories-container">
+            <div class="categories-spotlight-box">
+                <div class="categories-spotlight-copy">
+                    <p class="categories-eyebrow">Complete Wardrobe</p>
+                    <h2>Looking across the entire SAVIRA edit?</h2>
+                    <p>Filter by price, search by fabric or style, and sort new arrivals across every category in one view.</p>
+                </div>
+                <a class="categories-hero-btn" href="{% url 'category' 'all' %}">
+                    <span>Explore Full Catalog</span>
+                    <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+</main>
+{% endblock %}

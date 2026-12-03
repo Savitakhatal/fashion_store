@@ -1,0 +1,1735 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account | SAVIRA</title>
+
+
+    <!-- Google Fonts -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+          rel="stylesheet">
+
+
+    <!-- Font Awesome -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/site-brand.css' %}">
+    <script src="{% static 'js/site-brand.js' %}" defer></script>
+
+
+    <style>
+
+        /* =====================================================
+           ROOT
+        ===================================================== */
+
+        :root {
+            --ink: #171717;
+            --muted: #777;
+            --line: #e5e1dc;
+            --paper: #faf9f7;
+            --white: #ffffff;
+            --accent: #b78362;
+            --accent-dark: #8e6348;
+            --danger: #b42318;
+            --success: #087443;
+        }
+
+
+        /* =====================================================
+           RESET
+        ===================================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        body {
+            min-height: 100vh;
+
+            font-family: "DM Sans", sans-serif;
+
+            background: var(--paper);
+
+            color: var(--ink);
+        }
+
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+
+        button,
+        input {
+            font-family: inherit;
+        }
+
+
+        /* =====================================================
+           TOP BAR
+        ===================================================== */
+
+        .topbar {
+
+            width: 100%;
+
+            background: var(--ink);
+
+            color: white;
+
+            text-align: center;
+
+            padding: 9px 15px;
+
+            font-size: 10px;
+
+            letter-spacing: .18em;
+
+            text-transform: uppercase;
+
+        }
+
+
+        /* =====================================================
+           NAVBAR
+        ===================================================== */
+
+        .navbar {
+
+            width: 100%;
+
+            background: var(--paper);
+
+            border-bottom: 1px solid var(--line);
+
+        }
+
+
+        .nav-inner {
+
+            max-width: 1380px;
+
+            min-height: 74px;
+
+            margin: auto;
+
+            padding: 0 35px;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+        }
+
+
+        /* LOGO */
+
+        .logo {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            font-size: 21px;
+
+            font-weight: 700;
+
+            letter-spacing: .15em;
+
+        }
+
+
+        .logo-mark {
+
+            width: 34px;
+
+            height: 34px;
+
+            border: 1px solid var(--ink);
+
+            border-radius: 50%;
+
+            display: grid;
+
+            place-items: center;
+
+            font-family: "Playfair Display", serif;
+
+            font-size: 17px;
+
+        }
+
+
+        /* NAVIGATION */
+
+        .nav-links {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 30px;
+
+        }
+
+
+        .nav-links a {
+
+            font-size: 12px;
+
+            font-weight: 600;
+
+            color: #444;
+
+            transition: .25s;
+
+        }
+
+
+        .nav-links a:hover {
+
+            color: var(--accent-dark);
+
+        }
+
+
+        /* NAV RIGHT */
+
+        .nav-right {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+        }
+
+
+        .nav-icon {
+
+            width: 34px;
+
+            height: 34px;
+
+            display: grid;
+
+            place-items: center;
+
+            font-size: 14px;
+
+            transition: .2s;
+
+        }
+
+
+        .nav-icon:hover {
+
+            color: var(--accent);
+
+        }
+
+
+        /* =====================================================
+           SIGNUP SECTION
+        ===================================================== */
+
+        .signup-section {
+
+            min-height: calc(100vh - 125px);
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+        }
+
+
+        /* =====================================================
+           LEFT VISUAL
+        ===================================================== */
+
+        .signup-visual {
+
+            position: relative;
+
+            min-height: 700px;
+
+            overflow: hidden;
+
+            background:
+
+                linear-gradient(
+                    rgba(20,20,20,.25),
+                    rgba(20,20,20,.25)
+                ),
+
+                url("https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=85&w=1400&auto=format&fit=crop")
+
+                center / cover no-repeat;
+
+        }
+
+
+        .visual-overlay {
+
+            position: absolute;
+
+            inset: 0;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: flex-end;
+
+            padding: 55px;
+
+            color: white;
+
+            background:
+                linear-gradient(
+                    transparent 35%,
+                    rgba(0,0,0,.65)
+                );
+
+        }
+
+
+        .visual-kicker {
+
+            font-size: 10px;
+
+            letter-spacing: .25em;
+
+            text-transform: uppercase;
+
+            margin-bottom: 13px;
+
+            color: #eee;
+
+        }
+
+
+        .visual-title {
+
+            font-family: "Playfair Display", serif;
+
+            font-size: clamp(42px, 4vw, 62px);
+
+            line-height: 1.02;
+
+            font-weight: 500;
+
+            max-width: 500px;
+
+        }
+
+
+        .visual-text {
+
+            margin-top: 18px;
+
+            max-width: 420px;
+
+            color: #ddd;
+
+            font-size: 13px;
+
+            line-height: 1.8;
+
+        }
+
+
+        /* =====================================================
+           RIGHT CONTENT
+        ===================================================== */
+
+        .signup-content {
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            padding: 45px 30px;
+
+            background: var(--paper);
+
+        }
+
+
+        .signup-card {
+
+            width: 100%;
+
+            max-width: 420px;
+
+        }
+
+
+        /* =====================================================
+           HEADER
+        ===================================================== */
+
+        .signup-header {
+
+            margin-bottom: 28px;
+
+        }
+
+
+        .signup-kicker {
+
+            color: var(--accent-dark);
+
+            font-size: 10px;
+
+            font-weight: 700;
+
+            letter-spacing: .2em;
+
+            text-transform: uppercase;
+
+            margin-bottom: 10px;
+
+        }
+
+
+        .signup-title {
+
+            font-family: "Playfair Display", serif;
+
+            font-size: 45px;
+
+            line-height: 1.1;
+
+            font-weight: 600;
+
+            margin-bottom: 10px;
+
+        }
+
+
+        .signup-title span {
+
+            font-style: italic;
+
+            font-weight: 500;
+
+        }
+
+
+        .signup-subtitle {
+
+            color: var(--muted);
+
+            font-size: 13px;
+
+            line-height: 1.7;
+
+        }
+
+
+        /* =====================================================
+           DJANGO MESSAGES
+        ===================================================== */
+
+        }
+                method="POST"
+                data-lock-submit>
+
+        .messages li.error {
+                <input type="hidden" name="next" value="{{ signup_next }}">
+
+                <div class="input-group">
+                    <label for="full_name">Full name</label>
+                    <div class="input-box">
+                        <i class="fas fa-user input-icon"></i>
+                        <input type="text" id="full_name" name="full_name" value="{{ signup_data.full_name|default:'' }}" placeholder="Enter your full name" autocomplete="name" maxlength="150">
+                    </div>
+                </div>
+
+            background: #fff1f0;
+
+            color: var(--danger);
+
+            border-color: #f5c7c3;
+
+        }
+
+
+        .messages li.success {
+
+            background: #effaf4;
+
+            color: var(--success);
+
+            border-color: #b9e3cc;
+
+        }
+
+
+        .messages li.warning {
+
+            background: #fff8e8;
+
+            color: #8a5a00;
+
+            border-color: #ead29b;
+
+        }
+
+
+        .messages li.info {
+
+            background: #eff6ff;
+
+            color: #175cd3;
+
+            border-color: #bfd5f5;
+
+        }
+
+
+        /* =====================================================
+           FORM
+        ===================================================== */
+
+        .input-group {
+
+            margin-bottom: 17px;
+
+        }
+
+
+        .input-group label {
+
+            display: block;
+
+            font-size: 11px;
+
+            font-weight: 700;
+
+            text-transform: uppercase;
+
+            letter-spacing: .08em;
+
+            margin-bottom: 8px;
+
+        }
+
+
+        .input-box {
+
+            position: relative;
+
+        }
+
+
+        .input-icon {
+
+            position: absolute;
+
+            left: 15px;
+
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            color: #999;
+
+            font-size: 13px;
+
+            pointer-events: none;
+
+        }
+
+
+        .input-box input {
+
+            width: 100%;
+
+            height: 47px;
+
+            padding: 0 45px;
+
+            border: 1px solid #d9d5d0;
+
+            outline: none;
+
+            background: white;
+
+            color: var(--ink);
+
+            font-size: 13px;
+
+            transition: .25s;
+
+        }
+
+
+        .input-box input::placeholder {
+
+            color: #aaa;
+
+        }
+
+
+        .input-box input:focus {
+
+            border-color: var(--ink);
+
+            box-shadow: 0 0 0 3px rgba(23,23,23,.04);
+
+        }
+
+
+        /* =====================================================
+           PASSWORD EYE
+        ===================================================== */
+
+        .password-eye {
+
+            position: absolute;
+
+            right: 15px;
+
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            border: none;
+
+            background: transparent;
+
+            color: #888;
+
+            cursor: pointer;
+
+            font-size: 13px;
+
+        }
+
+
+        .password-eye:hover {
+
+            color: var(--ink);
+
+        }
+
+
+        /* =====================================================
+           PASSWORD STATUS
+        ===================================================== */
+
+        .password-message {
+
+            font-size: 10px;
+
+            margin-top: 6px;
+
+            min-height: 14px;
+
+            padding-left: 2px;
+
+        }
+
+
+        .weak {
+
+            color: var(--danger);
+
+        }
+
+
+        .medium {
+
+            color: #a15c00;
+
+        }
+
+
+        .strong {
+
+            color: var(--success);
+
+        }
+
+
+        /* =====================================================
+           CREATE ACCOUNT BUTTON
+        ===================================================== */
+
+        .signup-btn {
+
+            width: 100%;
+
+            height: 50px;
+
+            border: 1px solid var(--ink);
+
+            background: var(--ink);
+
+            color: white;
+
+            font-size: 11px;
+
+            font-weight: 700;
+
+            text-transform: uppercase;
+
+            letter-spacing: .15em;
+
+            cursor: pointer;
+
+            transition: .3s;
+
+            margin-top: 5px;
+
+        }
+
+
+        .signup-btn:hover {
+
+            background: var(--accent);
+
+            border-color: var(--accent);
+
+        }
+
+
+        .signup-btn i {
+
+            margin-left: 8px;
+
+            transition: .3s;
+
+        }
+
+
+        .signup-btn:hover i {
+
+            transform: translateX(4px);
+
+        }
+
+
+        /* =====================================================
+           DIVIDER
+        ===================================================== */
+
+        .divider {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 15px;
+
+            margin: 24px 0;
+
+            color: #aaa;
+
+            font-size: 10px;
+
+            letter-spacing: .15em;
+
+        }
+
+
+        .divider::before,
+        .divider::after {
+
+            content: "";
+
+            flex: 1;
+
+            height: 1px;
+
+            background: var(--line);
+
+        }
+
+
+        /* =====================================================
+           SOCIAL LOGIN
+        ===================================================== */
+
+        .social-login {
+
+            display: grid;
+
+            grid-template-columns: repeat(3, 1fr);
+
+            gap: 10px;
+
+        }
+
+
+        .social-btn {
+
+            height: 44px;
+
+            border: 1px solid var(--line);
+
+            background: white;
+
+            display: grid;
+
+            place-items: center;
+
+            color: #444;
+
+            font-size: 14px;
+
+            transition: .25s;
+
+            cursor: pointer;
+
+        }
+
+
+        .social-btn:hover {
+
+            border-color: var(--ink);
+
+            color: var(--ink);
+
+            transform: translateY(-2px);
+
+        }
+
+
+        /* =====================================================
+           LOGIN LINK
+        ===================================================== */
+
+        .login-text {
+
+            text-align: center;
+
+            margin-top: 24px;
+
+            padding-top: 20px;
+
+            border-top: 1px solid var(--line);
+
+            color: #777;
+
+            font-size: 12px;
+
+        }
+
+
+        .login-text a {
+
+            color: var(--ink);
+
+            font-weight: 700;
+
+            margin-left: 5px;
+
+        }
+
+
+        .login-text a:hover {
+
+            color: var(--accent-dark);
+
+        }
+
+
+        /* =====================================================
+           SECURITY
+        ===================================================== */
+
+        .secure-note {
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            gap: 7px;
+
+            margin-top: 17px;
+
+            color: #aaa;
+
+            font-size: 10px;
+
+        }
+
+
+        .secure-note i {
+
+            font-size: 9px;
+
+        }
+
+
+        /* =====================================================
+           FOOTER
+        ===================================================== */
+
+        .footer {
+
+            border-top: 1px solid var(--line);
+
+            padding: 20px 30px;
+
+            text-align: center;
+
+            background: var(--paper);
+
+            color: #999;
+
+            font-size: 10px;
+
+            letter-spacing: .04em;
+
+        }
+
+
+        /* =====================================================
+           MOBILE
+        ===================================================== */
+
+        @media(max-width: 900px) {
+
+            .nav-links {
+
+                display: none;
+
+            }
+
+
+            .signup-section {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            .signup-visual {
+
+                min-height: 360px;
+
+            }
+
+
+            .visual-overlay {
+
+                padding: 35px;
+
+            }
+
+
+            .signup-content {
+
+                padding: 55px 25px;
+
+            }
+
+        }
+
+
+        @media(max-width: 520px) {
+
+            .topbar {
+
+                font-size: 8px;
+
+            }
+
+
+            .nav-inner {
+
+                padding: 0 18px;
+
+            }
+
+
+            .logo {
+
+                font-size: 18px;
+
+            }
+
+
+            .logo-mark {
+
+                width: 30px;
+
+                height: 30px;
+
+                font-size: 15px;
+
+            }
+
+
+            .nav-right {
+
+                gap: 3px;
+
+            }
+
+
+            .signup-visual {
+
+                min-height: 300px;
+
+            }
+
+
+            .visual-overlay {
+
+                padding: 25px;
+
+            }
+
+
+            .visual-title {
+
+                font-size: 38px;
+
+            }
+
+
+            .visual-text {
+
+                font-size: 11px;
+
+            }
+
+
+            .signup-content {
+
+                padding: 45px 20px;
+
+            }
+
+
+            .signup-title {
+
+                font-size: 39px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+{% include 'store/includes/site_header.html' %}
+{% comment %}
+
+
+<!-- =========================================================
+     TOP BAR
+========================================================= -->
+
+<div class="topbar">
+
+    Complimentary shipping on orders over ₹1,999
+
+</div>
+
+
+
+<!-- =========================================================
+     NAVBAR
+========================================================= -->
+
+<header class="navbar">
+
+    <div class="nav-inner">
+
+
+        <!-- LOGO -->
+
+        <a
+            href="{% url 'home' %}"
+            class="logo">
+
+            <span class="logo-mark">
+                É
+            </span>
+
+            SAVIRA
+
+        </a>
+
+
+        <!-- NAVIGATION -->
+
+        <nav class="nav-links">
+
+            <a href="{% url 'home' %}">
+                Home
+            </a>
+
+            <a href="{% url 'category' 'women' %}">
+                Women
+            </a>
+
+            <a href="{% url 'category' 'men' %}">
+                Men
+            </a>
+
+            <a href="{% url 'category' 'kids' %}">
+                Kids
+            </a>
+
+        </nav>
+
+
+        <!-- BACK TO LOGIN -->
+
+        <div class="nav-right">
+
+            <a
+                href="{% url 'login_view' %}"
+                class="nav-icon"
+                aria-label="Back to login">
+
+                <i class="fas fa-arrow-left"></i>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+
+{% endcomment %}
+
+<!-- =========================================================
+    SIGNUP SECTION
+========================================================= -->
+
+<main class="signup-section">
+
+
+    <!-- =====================================================
+         LEFT VISUAL
+    ===================================================== -->
+
+    <section class="signup-visual">
+
+
+        <div class="visual-overlay">
+
+
+            <div class="visual-kicker">
+
+                Welcome to SAVIRA
+
+            </div>
+
+
+            <h2 class="visual-title">
+
+                Your style
+                starts here.
+
+            </h2>
+
+
+            <p class="visual-text">
+
+                Create your SAVIRA account and discover
+                carefully selected pieces designed to
+                bring effortless elegance into your
+                everyday wardrobe.
+
+            </p>
+
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =====================================================
+         RIGHT SIGNUP FORM
+    ===================================================== -->
+
+    <section class="signup-content">
+
+
+        <div class="signup-card">
+
+
+            <!-- HEADER -->
+
+            <div class="signup-header">
+
+
+                <div class="signup-kicker">
+
+                    New Member
+
+                </div>
+
+
+                <h1 class="signup-title">
+
+                    Create
+                    <span>account.</span>
+
+                </h1>
+
+
+                <p class="signup-subtitle">
+
+                    Join SAVIRA to save your wishlist,
+                    manage orders and enjoy a more
+                    personalized shopping experience.
+
+                </p>
+
+
+            </div>
+
+
+
+            <!-- DJANGO MESSAGES -->
+
+            {% if messages %}
+
+                <ul class="messages">
+
+                    {% for message in messages %}
+
+                        <li class="{{ message.tags }}">
+
+                            {{ message }}
+
+                        </li>
+
+                    {% endfor %}
+
+                </ul>
+
+            {% endif %}
+
+
+
+            <!-- SIGNUP FORM -->
+
+            <form
+                id="signupForm"
+                method="POST">
+
+                {% csrf_token %}
+
+
+                <!-- USERNAME -->
+
+                <div class="input-group">
+
+                    <label for="username">
+
+                        Username
+
+                    </label>
+
+
+                    <div class="input-box">
+
+                        <i class="fas fa-user input-icon"></i>
+
+
+                        <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            value="{{ signup_data.username|default:'' }}"
+                            placeholder="Enter your username"
+                            autocomplete="username"
+                            required>
+                        {% if signup_errors.username %}<span class="field-error">{{ signup_errors.username }}</span>{% endif %}
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- EMAIL -->
+
+                <div class="input-group">
+
+                    <label for="email">
+
+                        Email
+
+                    </label>
+
+
+                    <div class="input-box">
+
+                        <i class="fas fa-envelope input-icon"></i>
+
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            value="{{ signup_data.email|default:'' }}"
+                            placeholder="Enter your email"
+                            autocomplete="email"
+                            required>
+                        {% if signup_errors.email %}<span class="field-error">{{ signup_errors.email }}</span>{% endif %}
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- PASSWORD -->
+
+                <div class="input-group">
+
+                    <label for="password1">
+
+                        Password
+
+                    </label>
+
+
+                    <div class="input-box">
+
+                        <i class="fas fa-lock input-icon"></i>
+
+
+                        <input
+                            type="password"
+                            id="password1"
+                            name="password1"
+                            placeholder="Create a password"
+                            autocomplete="new-password"
+                            required>
+                        {% if signup_errors.password1 %}<span class="field-error">{{ signup_errors.password1 }}</span>{% endif %}
+
+
+                        <button
+                            type="button"
+                            class="password-eye"
+                            onclick="togglePassword('password1', 'eye1')"
+                            aria-label="Show password">
+
+                            <i
+                                id="eye1"
+                                class="fas fa-eye">
+                            </i>
+
+                        </button>
+
+                    </div>
+
+
+                    <div
+                        id="strength"
+                        class="password-message">
+                    </div>
+
+                </div>
+
+
+
+                <!-- CONFIRM PASSWORD -->
+
+                <div class="input-group">
+
+                    <label for="password2">
+
+                        Confirm Password
+
+                    </label>
+
+
+                    <div class="input-box">
+
+                        <i class="fas fa-lock input-icon"></i>
+
+
+                        <input
+                            type="password"
+                            id="password2"
+                            name="password2"
+                            placeholder="Confirm your password"
+                            autocomplete="new-password"
+                            required>
+                        {% if signup_errors.password2 %}<span class="field-error">{{ signup_errors.password2 }}</span>{% endif %}
+
+
+                        <button
+                            type="button"
+                            class="password-eye"
+                            onclick="togglePassword('password2', 'eye2')"
+                            aria-label="Show password">
+
+                            <i
+                                id="eye2"
+                                class="fas fa-eye">
+                            </i>
+
+                        </button>
+
+                    </div>
+
+
+                    <div
+                        id="match"
+                        class="password-message">
+                    </div>
+
+                </div>
+
+
+
+                <!-- CREATE ACCOUNT -->
+
+                <button
+                    type="submit"
+                    class="signup-btn">
+
+                    Create Account
+
+                    <i class="fas fa-arrow-right"></i>
+
+                </button>
+
+
+            </form>
+
+
+
+            <!-- DIVIDER -->
+
+            <div class="divider">
+
+                OR CONTINUE WITH
+
+            </div>
+
+
+
+            <!-- SOCIAL -->
+
+            <div class="social-login">
+
+
+                <button
+                    type="button"
+                    class="social-btn"
+                    aria-label="Google signup">
+
+                    <i class="fab fa-google"></i>
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="social-btn"
+                    aria-label="Facebook signup">
+
+                    <i class="fab fa-facebook-f"></i>
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="social-btn"
+                    aria-label="Apple signup">
+
+                    <i class="fab fa-apple"></i>
+
+                </button>
+
+
+            </div>
+
+
+
+            <!-- LOGIN -->
+
+            <div class="login-text">
+
+                Already have an account?
+
+                <a href="{% url 'login_view' %}?next={{ signup_next|urlencode }}">
+
+                    Sign In
+
+                </a>
+
+            </div>
+
+
+
+            <!-- SECURITY -->
+
+            <div class="secure-note">
+
+                <i class="fas fa-lock"></i>
+
+                Secure & private registration
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+</main>
+
+
+
+<!-- =========================================================
+     FOOTER
+========================================================= -->
+
+{% include 'store/includes/site_footer.html' %}
+{% comment %}<footer class="footer">
+
+    © {% now "Y" %} SAVIRA Fashion Store
+    · All rights reserved.
+
+</footer>
+{% endcomment %}
+
+
+
+<!-- =========================================================
+     JAVASCRIPT
+========================================================= -->
+
+<script>
+
+
+/* =========================================================
+   TOGGLE PASSWORD
+========================================================= */
+
+function togglePassword(inputId, iconId) {
+
+    const input =
+        document.getElementById(inputId);
+
+    const icon =
+        document.getElementById(iconId);
+
+
+    if (input.type === "password") {
+
+        input.type = "text";
+
+        icon.classList.remove("fa-eye");
+
+        icon.classList.add("fa-eye-slash");
+
+    }
+
+    else {
+
+        input.type = "password";
+
+        icon.classList.remove("fa-eye-slash");
+
+        icon.classList.add("fa-eye");
+
+    }
+
+}
+
+
+
+/* =========================================================
+   PASSWORD STRENGTH
+========================================================= */
+
+const password1 =
+    document.getElementById("password1");
+
+const password2 =
+    document.getElementById("password2");
+
+const strength =
+    document.getElementById("strength");
+
+const match =
+    document.getElementById("match");
+
+
+password1.addEventListener("input", function () {
+
+    const value = password1.value;
+
+
+    strength.className =
+        "password-message";
+
+
+    if (value.length === 0) {
+
+        strength.textContent = "";
+
+        return;
+
+    }
+
+
+    if (value.length < 6) {
+
+        strength.textContent =
+            "Weak password";
+
+        strength.classList.add("weak");
+
+    }
+
+    else if (
+        /[A-Za-z]/.test(value) &&
+        /[0-9]/.test(value) &&
+        /[^A-Za-z0-9]/.test(value)
+    ) {
+
+        strength.textContent =
+            "Strong password";
+
+        strength.classList.add("strong");
+
+    }
+
+    else {
+
+        strength.textContent =
+            "Medium password";
+
+        strength.classList.add("medium");
+
+    }
+
+
+    checkMatch();
+
+});
+
+
+
+/* =========================================================
+   PASSWORD MATCH
+========================================================= */
+
+function checkMatch() {
+
+    if (password2.value.length === 0) {
+
+        match.textContent = "";
+
+        return;
+
+    }
+
+
+    if (password1.value === password2.value) {
+
+        match.textContent =
+            "Passwords match ✔";
+
+        match.className =
+            "password-message strong";
+
+    }
+
+    else {
+
+        match.textContent =
+            "Passwords do not match ✖";
+
+        match.className =
+            "password-message weak";
+
+    }
+
+}
+
+
+password2.addEventListener(
+    "input",
+    checkMatch
+);
+
+
+
+/* =========================================================
+   FORM VALIDATION
+========================================================= */
+
+document
+    .getElementById("signupForm")
+    .addEventListener("submit", function (event) {
+
+        if (password1.value !== password2.value) {
+
+            event.preventDefault();
+
+            alert("Passwords do not match.");
+
+            password2.focus();
+COMPLIMENTARY SHIPPING ON ORDERS OVER ₹1,999
+É
+ÉLA
+        }
+
+    });
+
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,110 @@
+{% extends 'store/base.html' %}
+{% load static %}
+{% block title %}{{ display_title }} Collection | SAVIRA{% endblock %}
+{% block extra_head %}
+    <meta name="description" content="{{ category_description }}">
+    <link rel="stylesheet" href="{% static 'css/storefront.css' %}">
+{% endblock %}
+{% block content %}
+<main class="storefront-page">
+    <section class="storefront-hero category-banner{% if active_category and active_category.image %} category-banner-with-image{% endif %}">
+        <div class="storefront-container category-banner-inner">
+            <div class="category-banner-copy">
+                <p class="storefront-eyebrow">The SAVIRA Collection</p>
+                <h1 class="storefront-heading">{{ display_title }}</h1>
+                <p class="storefront-intro">{{ category_description }}</p>
+            </div>
+            {% if active_category and active_category.image %}
+                <div class="category-banner-media">
+                    <img src="{{ active_category.image.url }}" alt="{{ active_category.name }} collection banner">
+                </div>
+            {% endif %}
+        </div>
+    </section>
+
+    <div class="storefront-container">
+        <nav class="storefront-breadcrumb" aria-label="Breadcrumb">
+            <a href="{% url 'home' %}">Home</a><i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+            <a href="{% url 'categories' %}">Categories</a><i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+            <span aria-current="page">{{ display_title }}</span>
+        </nav>
+
+        {% if all_categories %}
+            <nav class="catalog-category-pills" aria-label="Browse categories">
+                <a class="catalog-pill{% if is_all_category %} is-active{% endif %}" href="{% url 'category' 'all' %}">All Collections</a>
+                {% for cat in all_categories %}
+                    <a class="catalog-pill{% if active_category and active_category.pk == cat.pk %} is-active{% endif %}" href="{% url 'category' cat.slug %}">
+                        {{ cat.name }} <span>({{ cat.product_count }})</span>
+                    </a>
+                {% endfor %}
+            </nav>
+        {% endif %}
+
+        <div class="catalog-layout">
+            <aside class="catalog-filters">
+                <h2>Refine your edit</h2>
+                <form method="get" action="{% url 'category' category_name %}">
+                    <div class="catalog-filter-fields">
+                        <div class="catalog-field">
+                            <label for="catalog-search">Search this collection</label>
+                            <input id="catalog-search" type="search" name="q" value="{{ search_query }}" placeholder="Product name">
+                        </div>
+                        <div class="catalog-field">
+                            <label for="catalog-min-price">Price from</label>
+                            <input id="catalog-min-price" type="number" name="min_price" min="0" step="0.01" value="{{ min_price }}" placeholder="₹ Min">
+                        </div>
+                        <div class="catalog-field">
+                            <label for="catalog-max-price">Price to</label>
+                            <input id="catalog-max-price" type="number" name="max_price" min="0" step="0.01" value="{{ max_price }}" placeholder="₹ Max">
+                        </div>
+                        <div class="catalog-field">
+                            <label for="catalog-sort">Sort by</label>
+                            <select id="catalog-sort" name="sort">
+                                <option value="newest"{% if sort == 'newest' %} selected{% endif %}>Recently added</option>
+                                <option value="name-asc"{% if sort == 'name-asc' %} selected{% endif %}>Name: A to Z</option>
+                                <option value="name-desc"{% if sort == 'name-desc' %} selected{% endif %}>Name: Z to A</option>
+                                <option value="price-asc"{% if sort == 'price-asc' %} selected{% endif %}>Price: low to high</option>
+                                <option value="price-desc"{% if sort == 'price-desc' %} selected{% endif %}>Price: high to low</option>
+                            </select>
+                        </div>
+                        <button class="catalog-submit" type="submit">Apply filters</button>
+                        {% if search_query or min_price or max_price or sort != 'newest' %}
+                            <a class="storefront-button storefront-button-secondary catalog-reset" href="{% url 'category' category_name %}">Clear filters</a>
+                        {% endif %}
+                    </div>
+                </form>
+            </aside>
+
+            <section class="catalog-results" aria-labelledby="catalog-results-title">
+                <div class="catalog-results-heading">
+                    <h2 id="catalog-results-title">{% if search_query %}Search results{% else %}{{ display_title }} pieces{% endif %}</h2>
+                    <p>{{ products|length }} piece{{ products|length|pluralize }} to explore</p>
+                </div>
+                <div class="savira-product-grid">
+                    {% for product in products %}
+                        {% include 'store/includes/product_card.html' with product=product %}
+                    {% empty %}
+                        <div class="storefront-empty">
+                            <i class="fa-regular fa-face-smile" aria-hidden="true"></i>
+                            <h2>No pieces found</h2>
+                            <p>
+                                {% if search_query or min_price or max_price %}
+                                    Try adjusting your search or price range, or browse all categories.
+                                {% else %}
+                                    There are currently no products in this category. Explore our other curated collections.
+                                {% endif %}
+                            </p>
+                            <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:10px;">
+                                {% if search_query or min_price or max_price %}
+                                    <a class="storefront-button" href="{% url 'category' category_name %}">Clear filters</a>
+                                {% endif %}
+                                <a class="storefront-button storefront-button-secondary" href="{% url 'categories' %}">All Categories</a>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </section>
+        </div>
+    </div>
+</main>
+{% endblock %}

@@ -1,0 +1,82 @@
+{% extends 'store/base.html' %}
+{% load static %}
+{% block title %}My Wishlist | SAVIRA{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/wishlist.css' %}">{% endblock %}
+{% block content %}
+<main class="savira-wishlist-page">
+    <div class="savira-wishlist-container">
+        <nav class="savira-wishlist-breadcrumb" aria-label="Breadcrumb">
+            <a href="{% url 'home' %}">Home</a>
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+            <span aria-current="page">My Wishlist</span>
+        </nav>
+
+        <header class="savira-wishlist-heading">
+            <div>
+                <p class="savira-wishlist-eyebrow">Saved for later</p>
+                <h1>My Wishlist <span class="savira-wishlist-count" data-wishlist-page-count>{{ wishlist_items|length }}</span></h1>
+                <p class="savira-wishlist-intro">All the pieces you love, together in one place.</p>
+            </div>
+        </header>
+
+        {% if wishlist_items %}
+            <section class="savira-wishlist-grid" aria-label="Wishlist products">
+                {% for item in wishlist_items %}
+                    {% with product=item.product %}
+                        <article class="savira-wishlist-card" data-wishlist-item="{{ product.id }}">
+                            <div class="savira-wishlist-image-wrap">
+                                <a class="savira-wishlist-image" href="{% url 'product_detail' product.id %}" aria-label="View {{ product.name }}">
+                                    {% if product.image %}
+                                        <img src="{{ product.image.url }}" alt="{{ product.name }}" loading="lazy">
+                                    {% elif product.category == 'women' %}
+                                        <img src="{% static 'images/women.png' %}" alt="{{ product.name }}" loading="lazy">
+                                    {% elif product.category == 'men' %}
+                                        <img src="{% static 'images/men.png' %}" alt="{{ product.name }}" loading="lazy">
+                                    {% else %}
+                                        <img src="{% static 'images/kids.png' %}" alt="{{ product.name }}" loading="lazy">
+                                    {% endif %}
+                                </a>
+                                <form class="savira-wishlist-remove-form" method="post" action="{% url 'toggle_wishlist' product.id %}" data-wishlist-form data-wishlist-remove data-wishlist-product-id="{{ product.id }}">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="mode" value="remove">
+                                    <button class="savira-wishlist-remove" type="submit" aria-label="Remove {{ product.name }} from wishlist" title="Remove from wishlist">
+                                        <i class="fa-solid fa-heart" aria-hidden="true"></i>
+                                    </button>
+                                </form>
+                            </div>
+                            <div class="savira-wishlist-product-info">
+                                <h2><a href="{% url 'product_detail' product.id %}">{{ product.name }}</a></h2>
+                                <div class="savira-wishlist-pricing">
+                                    <span class="savira-wishlist-price">₹{{ product.price|floatformat:2 }}</span>
+                                    {% if product.discount_percentage %}
+                                        <span class="savira-wishlist-original-price">₹{{ product.original_price|floatformat:2 }}</span>
+                                        <span class="savira-wishlist-discount">{{ product.discount_percentage }}% off</span>
+                                    {% endif %}
+                                </div>
+                                <form method="post" action="{% url 'add_to_cart' product.id %}" data-lock-submit data-ajax-cart>
+                                    {% csrf_token %}
+                                    <input type="hidden" name="next" value="{% url 'wishlist_view' %}">
+                                    <button class="savira-wishlist-add" type="submit">
+                                        <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+                                        Add to bag
+                                    </button>
+                                </form>
+                            </div>
+                        </article>
+                    {% endwith %}
+                {% endfor %}
+            </section>
+        {% endif %}
+
+        <section class="savira-wishlist-empty"{% if wishlist_items %} hidden{% endif %}>
+            <img src="{% static 'images/women2.png' %}" alt="" loading="lazy">
+            <div>
+                <p class="savira-wishlist-eyebrow">A little space for something special</p>
+                <h2>Your Wishlist is Empty</h2>
+                <p>Explore the collection and save the pieces you would love to wear.</p>
+                <a class="savira-wishlist-continue" href="{% url 'category' 'all' %}">Continue Shopping <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+        </section>
+    </div>
+</main>
+{% endblock %}

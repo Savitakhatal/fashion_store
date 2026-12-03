@@ -1,0 +1,10 @@
+{% extends 'store/account_base.html' %}
+{% block account_title %}My Addresses | SAVIRA{% endblock %}
+{% block page_heading %}My addresses{% endblock %}
+{% block page_description %}Delivery addresses saved to your account.{% endblock %}
+{% block account_content %}
+    <div class="account-panel-heading"><div><h2>Saved addresses</h2><p>Addresses are associated only with your account.</p></div><a class="account-button-secondary" href="{% url 'checkout' %}"><i class="fa-solid fa-bag-shopping"></i> Checkout</a></div>
+    {% if addresses %}<div class="account-address-grid">{% for address in addresses %}
+        <article class="account-address"><strong>{{ address.full_name }}</strong><span>{{ address.address_line1 }}{% if address.address_line2 %}, {{ address.address_line2 }}{% endif %}</span><span>{{ address.city }}, {{ address.state }} {{ address.zip_code }}</span><span>{{ address.phone }}</span></article>
+    {% endfor %}</div>{% else %}<div class="account-empty"><i class="fa-solid fa-location-dot"></i>No saved delivery addresses yet.<p>Addresses are collected during checkout.</p><a class="account-button-secondary" href="{% url 'cart_view' %}">Go to cart</a></div>{% endif %}
+{% endblock %}

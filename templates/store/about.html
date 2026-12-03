@@ -1,0 +1,113 @@
+{% extends 'store/base.html' %}
+{% load static %}
+
+{% block title %}About Us | SAVIRA{% endblock %}
+
+{% block extra_head %}
+    <meta name="description" content="Discover the story behind SAVIRA — considered everyday fashion for women, men, and kids crafted with timeless sensibility.">
+    <link rel="stylesheet" href="{% static 'css/about.css' %}">
+{% endblock %}
+
+{% block content %}
+<main class="about-page">
+    <section class="about-hero" aria-labelledby="about-hero-heading">
+        <div class="about-container">
+            <nav class="about-breadcrumb" aria-label="Breadcrumb">
+                <a href="{% url 'home' %}">Home</a>
+                <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                <span aria-current="page">About Us</span>
+            </nav>
+
+            <div class="about-hero-grid">
+                <div class="about-hero-copy">
+                    <p class="about-eyebrow">The SAVIRA Point of View</p>
+                    <h1 id="about-hero-heading">Style That Speaks.</h1>
+                    <p class="about-hero-lead">SAVIRA is built around a simple belief: modern dressing should feel effortless, refined, and deeply personal. From breathable everyday essentials to considered occasionwear, every piece is curated to stay in your wardrobe beyond a single season.</p>
+                    <div class="about-hero-actions">
+                        <a class="about-btn-primary" href="{% url 'category' 'all' %}">
+                            <span>Explore the Collection</span>
+                            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                        <a class="about-btn-secondary" href="{% url 'contact' %}">
+                            <span>Contact Us</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="about-hero-image">
+                    <img src="{% static 'images/womenwesterndress.jpg' %}" alt="An editorial SAVIRA look showcasing refined silhouettes">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-story-section" aria-labelledby="about-story-heading">
+        <div class="about-container">
+            <div class="about-story-grid">
+                <div class="about-story-image">
+                    <img src="{% static 'images/trending-new-arrivals.webp' %}" alt="SAVIRA curated wardrobe ensemble in warm neutrals" loading="lazy">
+                </div>
+                <div class="about-story-copy">
+                    <p class="about-eyebrow">Our Story</p>
+                    <h2 id="about-story-heading">Less, but better.<br>Curated for everyday life.</h2>
+                    <p>Based in Maharashtra, India, SAVIRA brings together versatile silhouettes, tactile neutrals, and contemporary tailoring for women, men, and kids. Rather than chasing fleeting clutter, we focus on clean lines, comfortable fabrics, and pieces that pair seamlessly together.</p>
+                    <p>Whether you are dressing for work, weekend travel, or celebratory evenings, our goal is to make discovering and ordering quality fashion online straightforward, transparent, and welcoming.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-values-section" aria-labelledby="about-values-heading">
+        <div class="about-container">
+            <div class="about-section-head">
+                <p class="about-eyebrow">What Guides Us</p>
+                <h2 id="about-values-heading">Why Customers Choose SAVIRA</h2>
+                <p>Thoughtful curation paired with attentive service at every step of your shopping journey.</p>
+            </div>
+
+            <div class="about-values-grid">
+                <article class="about-value-card">
+                    <div class="about-value-icon" aria-hidden="true">
+                        <i class="fa-regular fa-gem"></i>
+                    </div>
+                    <h3>Considered Curation</h3>
+                    <p>Every garment across our Women, Men, and Kids edits is chosen for silhouette, everyday versatility, and lasting appeal.</p>
+                </article>
+
+                <article class="about-value-card">
+                    <div class="about-value-icon" aria-hidden="true">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h3>Trusted Experience</h3>
+                    <p>Clear pricing in Indian rupees, saved wishlists, private order history, and secure account management in one place.</p>
+                </article>
+
+                <article class="about-value-card">
+                    <div class="about-value-icon" aria-hidden="true">
+                        <i class="fa-solid fa-headset"></i>
+                    </div>
+                    <h3>Personal Care</h3>
+                    <p>Real support from our Maharashtra studio via <a href="mailto:{{ savira_contact_email|default:'savitakhatl96@gmail.com' }}" style="color:#89735f;text-decoration:underline;">{{ savira_contact_email|default:'savitakhatl96@gmail.com' }}</a> or <a href="tel:{{ savira_contact_phone_uri|default:'+919175018820' }}" style="color:#89735f;text-decoration:underline;">{{ savira_contact_phone|default:'+91 9175018820' }}</a>.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-cta-section" aria-labelledby="about-cta-heading">
+        <div class="about-container">
+            <div class="about-cta-box">
+                <div class="about-cta-copy">
+                    <p class="about-eyebrow">Start Exploring</p>
+                    <h2 id="about-cta-heading">Find your next wardrobe favourite.</h2>
+                    <p>Browse our latest arrivals by department or reach out to our team if you need sizing or order assistance.</p>
+                </div>
+                <div class="about-cta-actions">
+                    <a class="about-btn-primary" href="{% url 'category' 'women' %}">Shop Women</a>
+                    <a class="about-btn-secondary" href="{% url 'category' 'men' %}">Shop Men</a>
+                    <a class="about-btn-secondary" href="{% url 'category' 'kids' %}">Shop Kids</a>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+{% endblock %}

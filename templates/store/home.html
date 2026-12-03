@@ -1,0 +1,251 @@
+{% extends 'store/base.html' %}
+{% load static %}
+
+{% block title %}SAVIRA | Style That Speaks{% endblock %}
+{% block extra_head %}
+    <meta name="description" content="Discover considered everyday fashion for women, men and kids at SAVIRA.">
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+    <link rel="stylesheet" href="{% static 'css/storefront.css' %}">
+{% endblock %}
+{% block extra_scripts %}
+    <script src="{% static 'js/home.js' %}" defer></script>
+{% endblock %}
+
+{% block content %}
+<main class="savira-home">
+    <section class="savira-hero" aria-label="Featured fashion campaigns" data-carousel>
+        <div class="savira-hero-slides">
+            <article class="savira-hero-slide is-active" data-slide aria-hidden="false">
+                <img src="{% static 'images/slide.webp' %}" alt="SAVIRA women's editorial campaign" fetchpriority="high">
+                <div class="savira-hero-shade"></div>
+                <div class="savira-hero-copy">
+                    <p class="savira-eyebrow">Women's Edit · 01</p>
+                    <h1>Style That<br>Speaks.</h1>
+                    <p>Tailored neutrals and effortless silhouettes crafted for the modern wardrobe.</p>
+                    <a class="savira-button savira-button-light" href="{% url 'category' 'women' %}">Explore women <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                </div>
+            </article>
+            <article class="savira-hero-slide" data-slide aria-hidden="true">
+                <img src="{% static 'images/slide2.webp' %}" alt="SAVIRA men's seasonal campaign" loading="lazy">
+                <div class="savira-hero-shade"></div>
+                <div class="savira-hero-copy">
+                    <p class="savira-eyebrow">Men's Edit · 02</p>
+                    <h2>Wear It<br>Your Way.</h2>
+                    <p>Sharp layers, breathable tailoring, and timeless monochrome essentials.</p>
+                    <a class="savira-button savira-button-light" href="{% url 'category' 'men' %}">Explore men <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                </div>
+            </article>
+            <article class="savira-hero-slide" data-slide aria-hidden="true">
+                <img src="{% static 'images/slide3.webp' %}" alt="SAVIRA kids' everyday fashion campaign" loading="lazy">
+                <div class="savira-hero-shade"></div>
+                <div class="savira-hero-copy">
+                    <p class="savira-eyebrow">Kids' Edit · 03</p>
+                    <h2>Little Moments.<br>Modern Style.</h2>
+                    <p>Playful comfort meets refined everyday dressing for every young trendsetter.</p>
+                    <a class="savira-button savira-button-light" href="{% url 'category' 'kids' %}">Discover kids <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                </div>
+            </article>
+            <article class="savira-hero-slide" data-slide aria-hidden="true">
+                <img src="{% static 'images/slide4.webp' %}" alt="SAVIRA curated new arrivals campaign" loading="lazy">
+                <div class="savira-hero-shade"></div>
+                <div class="savira-hero-copy">
+                    <p class="savira-eyebrow">Season Drop · 04</p>
+                    <h2>Curated<br>New Arrivals.</h2>
+                    <p>Discover our latest runway-inspired looks in ivory, sand, and obsidian.</p>
+                    <a class="savira-button savira-button-light" href="{% url 'category' 'all' %}?sort=newest">View new arrivals <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                </div>
+            </article>
+        </div>
+
+        <button class="savira-carousel-arrow savira-carousel-previous" type="button" data-carousel-previous aria-label="Previous slide"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+        <button class="savira-carousel-arrow savira-carousel-next" type="button" data-carousel-next aria-label="Next slide"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+
+        <div class="savira-carousel-dots" aria-label="Choose a slide">
+            <button type="button" data-carousel-dot="0" aria-label="Show slide 1" aria-pressed="true" class="is-active"></button>
+            <button type="button" data-carousel-dot="1" aria-label="Show slide 2" aria-pressed="false"></button>
+            <button type="button" data-carousel-dot="2" aria-label="Show slide 3" aria-pressed="false"></button>
+            <button type="button" data-carousel-dot="3" aria-label="Show slide 4" aria-pressed="false"></button>
+        </div>
+        <span class="savira-hero-index" aria-hidden="true"><span data-slide-index>01</span> <i></i> 04</span>
+        <div class="savira-hero-progress" aria-hidden="true"><span data-carousel-progress></span></div>
+    </section>
+
+    {% if search_query %}
+        <section class="savira-section savira-products" id="products">
+            <div class="savira-section-heading">
+                <div>
+                    <p class="savira-eyebrow">Search results</p>
+                    <h2>Products for “{{ search_query }}”</h2>
+                </div>
+                <a class="savira-text-link" href="{% url 'category' 'all' %}">View all products <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+
+            {% if products %}
+                <div class="savira-product-grid">
+                    {% for product in products %}
+                        {% include 'store/includes/product_card.html' with product=product ajax_cart=True %}
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="savira-empty-state">
+                    <i class="fa-regular fa-face-smile" aria-hidden="true"></i>
+                    <h3>No matching pieces just yet</h3>
+                    <p>Try another search, or explore the full collection.</p>
+                    <a class="savira-text-link" href="{% url 'home' %}">Browse all collections <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                </div>
+            {% endif %}
+        </section>
+    {% endif %}
+
+    <section class="savira-section savira-categories" id="categories" aria-labelledby="savira-categories-heading">
+        <div class="savira-section-heading">
+            <div>
+                <p class="savira-eyebrow">Curated departments</p>
+                <h2 id="savira-categories-heading">Shop by Category</h2>
+            </div>
+            <a class="savira-text-link" href="{% url 'categories' %}">View all categories <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
+        <div class="savira-category-grid">
+            {% for cat in categories|slice:":3" %}
+                <a class="savira-category-card savira-category-{{ cat.slug }}" href="{% url 'category' cat.slug %}">
+                    {% if cat.image %}
+                        <img src="{{ cat.image.url }}" alt="Shop {{ cat.name }} at SAVIRA" loading="lazy">
+                    {% elif cat.slug == 'women' %}
+                        <img src="{% static 'images/IM1.jpeg' %}" alt="Shop {{ cat.name }} at SAVIRA" loading="lazy">
+                    {% elif cat.slug == 'men' %}
+                        <img src="{% static 'images/slide2.webp' %}" alt="Shop {{ cat.name }} at SAVIRA" loading="lazy">
+                    {% elif cat.slug == 'kids' %}
+                        <img src="{% static 'images/slide3.webp' %}" alt="Shop {{ cat.name }} at SAVIRA" loading="lazy">
+                    {% else %}
+                        <img src="{% static 'images/trending-new-arrivals.webp' %}" alt="Shop {{ cat.name }} at SAVIRA" loading="lazy">
+                    {% endif %}
+                    <span class="savira-category-tag">0{{ forloop.counter }} / Edit</span>
+                    <span class="savira-category-caption">
+                        <span>
+                            <small>{{ cat.product_count }} piece{{ cat.product_count|pluralize }}</small>
+                            <strong>{{ cat.name }}</strong>
+                        </span>
+                        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                    </span>
+                </a>
+            {% empty %}
+                <a class="savira-category-card savira-category-women" href="{% url 'category' 'women' %}">
+                    <img src="{% static 'images/IM1.jpeg' %}" alt="Shop Women's Fashion at SAVIRA" loading="lazy">
+                    <span class="savira-category-tag">01 / Edit</span>
+                    <span class="savira-category-caption">
+                        <span>
+                            <small>Refined silhouettes</small>
+                            <strong>Women</strong>
+                        </span>
+                        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                    </span>
+                </a>
+                <a class="savira-category-card savira-category-men" href="{% url 'category' 'men' %}">
+                    <img src="{% static 'images/slide2.webp' %}" alt="Shop Men's Fashion at SAVIRA" loading="lazy">
+                    <span class="savira-category-tag">02 / Edit</span>
+                    <span class="savira-category-caption">
+                        <span>
+                            <small>Tailored essentials</small>
+                            <strong>Men</strong>
+                        </span>
+                        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                    </span>
+                </a>
+                <a class="savira-category-card savira-category-kids" href="{% url 'category' 'kids' %}">
+                    <img src="{% static 'images/slide3.webp' %}" alt="Shop Kids' Fashion at SAVIRA" loading="lazy">
+                    <span class="savira-category-tag">03 / Edit</span>
+                    <span class="savira-category-caption">
+                        <span>
+                            <small>Playful comfort</small>
+                            <strong>Kids</strong>
+                        </span>
+                        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                    </span>
+                </a>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="savira-promo" aria-label="Explore the SAVIRA collection">
+        <div class="savira-promo-photo">
+            <img src="{% static 'images/trending-new-arrivals.webp' %}" alt="A SAVIRA lookbook ensemble in ivory, black, and beige" loading="lazy">
+        </div>
+        <div class="savira-promo-copy">
+            <p class="savira-eyebrow">The art of less</p>
+            <h2>Less, but<br>better.</h2>
+            <p>Discover versatile silhouettes and tactile neutrals designed to become enduring wardrobe favourites.</p>
+            <a class="savira-button savira-button-dark" href="{% url 'category' 'all' %}">Explore collection <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
+    </section>
+
+    <section class="savira-story" aria-labelledby="savira-story-heading">
+        <div class="savira-story-image">
+            <img src="{% static 'images/womenwesterndress.jpg' %}" alt="An elegant SAVIRA occasionwear look" loading="lazy">
+        </div>
+        <div class="savira-story-copy">
+            <p class="savira-eyebrow">A little about SAVIRA</p>
+            <h2 id="savira-story-heading">Make room for<br>your own style.</h2>
+            <p>Personal style is never one-size-fits-all. Explore considered looks for the moments, moods and everyday rituals that make yours.</p>
+            <a class="savira-text-link" href="{% url 'category' 'all' %}">Find your next favourite <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
+    </section>
+
+    <section class="savira-benefits" aria-label="The SAVIRA shopping experience">
+        <div class="savira-benefit">
+            <i class="fa-regular fa-gem" aria-hidden="true"></i>
+            <div><h3>Thoughtful style</h3><p>Explore fashion for every age and occasion.</p></div>
+        </div>
+        <div class="savira-benefit">
+            <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+            <div><h3>Easy to explore</h3><p>Browse collections by the people you shop for.</p></div>
+        </div>
+        <div class="savira-benefit">
+            <i class="fa-regular fa-user" aria-hidden="true"></i>
+            <div><h3>Your account, in one place</h3><p>Manage your profile, addresses and orders.</p></div>
+        </div>
+        <div class="savira-benefit">
+            <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+            <div><h3>Simple shopping</h3><p>Add favourites to your cart and check out when ready.</p></div>
+        </div>
+    </section>
+
+    {% if not search_query %}
+        <section class="savira-section savira-testimonials" aria-labelledby="savira-testimonials-heading">
+            <div class="savira-section-heading">
+                <div><p class="savira-eyebrow">Notes from our community</p><h2 id="savira-testimonials-heading">Worn and loved</h2></div>
+                <span class="savira-section-note">Real reviews from SAVIRA customers.</span>
+            </div>
+            {% if testimonials %}
+                <div class="savira-testimonial-grid">
+                    {% for review in testimonials %}
+                        <figure class="savira-testimonial">
+                            <div class="savira-testimonial-stars" aria-label="{{ review.rating }} out of 5 stars">{% for star in "12345" %}{% if forloop.counter <= review.rating %}★{% else %}☆{% endif %}{% endfor %}</div>
+                            <blockquote>“{{ review.comment }}”</blockquote>
+                            <figcaption>{{ review.user.get_full_name|default:review.user.username }} <span>· {{ review.product.name }}</span></figcaption>
+                        </figure>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="savira-empty-state"><i class="fa-regular fa-comment" aria-hidden="true"></i><h3>We are listening</h3><p>Verified customer reviews will appear here as SAVIRA customers share their experiences.</p></div>
+            {% endif %}
+        </section>
+    {% endif %}
+
+    <section class="savira-newsletter" id="newsletter" aria-labelledby="newsletter-heading">
+        <div>
+            <p class="savira-eyebrow">A note from SAVIRA</p>
+            <h2 id="newsletter-heading">A considered wardrobe,<br>in your inbox.</h2>
+            <p>Join our list for occasional collection news and thoughtful style notes. We are not sending campaigns yet; your email is saved for future SAVIRA updates.</p>
+        </div>
+        <form class="savira-newsletter-form" method="post" action="{% url 'newsletter_signup' %}">
+            {% csrf_token %}
+            <label class="savira-visually-hidden" for="newsletter-email">Email address</label>
+            <input id="newsletter-email" type="email" name="email" placeholder="Your email address" autocomplete="email" maxlength="254" required>
+            <label class="savira-newsletter-consent"><input type="checkbox" name="consent" required> I agree to have my email saved for SAVIRA updates.</label>
+            <button type="submit">Join the list <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+        </form>
+    </section>
+    <div class="savira-toast" data-savira-toast role="status" aria-live="polite" hidden></div>
+    <button class="savira-back-to-top" type="button" data-back-to-top aria-label="Back to top" title="Back to top"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+</main>
+{% endblock %}

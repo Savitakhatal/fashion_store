@@ -1,0 +1,110 @@
+{% extends 'store/base.html' %}
+{% block title %}Order Confirmed | SAVIRA{% endblock %}
+{% block content %}
+<main class="savira-confirmation">
+    <div class="savira-confirmation-card">
+        <span class="savira-confirmation-badge" aria-hidden="true">
+            <i class="fa-solid fa-check"></i>
+        </span>
+        <p class="savira-confirmation-label">SAVIRA · Order Complete</p>
+        <h1>Your order is confirmed.</h1>
+        <p>Thank you for choosing SAVIRA. We are preparing your pieces with care, and your full order details are available in your account.</p>
+        <div class="savira-confirmation-actions">
+            <a class="savira-confirm-primary" href="{% url 'account_orders' %}">View my orders <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            <a class="savira-confirm-secondary" href="{% url 'home' %}">Continue shopping</a>
+        </div>
+    </div>
+</main>
+<style>
+    .savira-confirmation {
+        padding: 76px 20px 92px;
+        background: #f8f6f2;
+    }
+    .savira-confirmation-card {
+        width: min(640px, 100%);
+        margin: 0 auto;
+        padding: clamp(32px, 5vw, 56px) clamp(24px, 5vw, 48px);
+        border: 1px solid #e8e3dc;
+        background: #fff;
+        text-align: center;
+        box-shadow: 0 18px 46px rgba(25, 24, 23, .05);
+    }
+    .savira-confirmation-badge {
+        width: 54px;
+        height: 54px;
+        display: grid;
+        place-items: center;
+        margin: 0 auto 20px;
+        border: 1px solid #bbf7d0;
+        border-radius: 50%;
+        background: #eaf7ef;
+        color: #15803d;
+        font-size: 20px;
+    }
+    .savira-confirmation-label {
+        margin: 0;
+        color: #927b61;
+        font: 600 10px "DM Sans", sans-serif;
+        letter-spacing: .16em;
+        text-transform: uppercase;
+    }
+    .savira-confirmation h1 {
+        margin: 14px 0;
+        color: #211f1c;
+        font: 400 clamp(30px, 4vw, 42px)/1.15 "Playfair Display", Georgia, serif;
+    }
+    .savira-confirmation-card > p:not(.savira-confirmation-label) {
+        max-width: 440px;
+        margin: 0 auto;
+        color: #6b645c;
+        font: 14px/1.8 "DM Sans", sans-serif;
+    }
+    .savira-confirmation-actions {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 28px;
+    }
+    .savira-confirmation-actions a {
+        min-height: 45px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 0 22px;
+        border: 1px solid #191817;
+        font: 600 10px "DM Sans", sans-serif;
+        letter-spacing: .12em;
+        text-decoration: none;
+        text-transform: uppercase;
+        transition: background .2s ease, border-color .2s ease, color .2s ease;
+    }
+    .savira-confirm-primary {
+        background: #191817;
+        color: #fff;
+    }
+    .savira-confirm-primary:hover {
+        border-color: #89735f;
+        background: #89735f;
+    }
+    .savira-confirm-secondary {
+        border-color: #d6d0c7;
+        background: #fff;
+        color: #24211e;
+    }
+    .savira-confirm-secondary:hover {
+        border-color: #191817;
+        background: #191817;
+        color: #fff;
+    }
+    @media (max-width: 560px) {
+        .savira-confirmation {
+            padding: 48px 16px 64px;
+        }
+        .savira-confirmation-actions {
+            flex-direction: column;
+        }
+    }
+</style>
+{% endblock %}
